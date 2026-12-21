@@ -1,3 +1,4 @@
+[assets/rental_tracker_home_word_map.jpg]
 # Denso Rental Tracker (Southfield & Metro West MI)
 
 A zero-build, static **GitHub Pages** rental tracker anchored to **24777 Denso Drive, Southfield, MI 48033**, preloaded with 28 verified 2BR apartment & condo listings (researched **December 20, 2026**) across Southfield, Novi, Northville, Farmington Hills, Livonia, and border communities.
