@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "name": "Test Listing - Novi",
+    "address": "43155 Grand River Ave, Novi, MI 48375",
+    "city": "Novi",
+    "type": "Apartment",
+    "rentMin": 1750,
+    "rentMax": 1750,
+    "beds": 2,
+    "baths": 2,
+    "sqft": 1150,
+    "source": "Manual Test",
+    "url": "https://example.com/test-listing"
+  }
+]
+
