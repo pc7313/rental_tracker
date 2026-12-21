@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Southfield &amp; Metro West 2BR Rental Explorer — Denso Dr Commute</title>
+  <meta name="description" content="Standalone apartment &amp; condo rental explorer anchored to 24777 Denso Drive, Southfield, MI 48033, with choice tracking, tour reviews, and adaptive scoring. Researched December 20, 2026." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    .range-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tag-pill[data-selected="true"] {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .tag-pill-dislike[data-selected="true"] {
+      background-color: #e11d48;
+      color: #ffffff;
+      border-color: #e11d48;
+    }
+    .verdict-btn[data-selected="true"][data-verdict="Loved it"] {
+      background-color: #059669; color: #fff; border-color: #059669;
+    }
+    .verdict-btn[data-selected="true"][data-verdict="Maybe"] {
+      background-color: #d97706; color: #fff; border-color: #d97706;
+    }
+    .verdict-btn[data-selected="true"][data-verdict="Pass"] {
+      background-color: #e11d48; color: #fff; border-color: #e11d48;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased pb-28">
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+              Southfield &amp; Metro West 2BR Rental Explorer
+            </h1>
+            <span id="last-updated-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Updated <span id="last-updated-text">2026-12-20</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span>Commute anchor: <strong class="text-slate-800">24777 Denso Drive, Southfield, MI 48033</strong></span>
+            <span class="text-slate-300 hidden sm:inline">•</span>
+            <span id="header-subtitle-count">Loading listings...</span>
+          </p>
+        </div>
+
+        <!-- Backup, Export & Deploy Actions -->
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="add-listing-open-btn" type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition"
+                  title="Add a new listing directly into your local tracker">
+            + Add Listing
+          </button>
+          <button id="export-csv-btn" type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition"
+                  title="Export tracked or visible listings with notes &amp; reviews to CSV">
+            Export CSV
+          </button>
+          <button id="export-json-btn" type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition"
+                  title="Backup listings, choices, tour reviews &amp; preferences to JSON">
+            Export JSON
+          </button>
+          <button id="import-json-btn" type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition"
+                  title="Restore choices, tour reviews &amp; preferences from a JSON backup">
+            Import JSON
+          </button>
+          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+          <button id="deploy-open-btn" type="button"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+            How to Deploy
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Live Search Launchers Bar -->
+      <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide whitespace-nowrap mr-1">Live Inventory:</span>
+        <a href="https://www.zillow.com/southfield-mi/apartments-with-washer-dryer/" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">Southfield · Zillow ↗</a>
+        <a href="https://www.apartments.com/southfield-mi/washer-dryer/" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Southfield · Apts.com ↗</a>
+        <a href="https://www.realtor.com/apartments/48076/beds-2-2" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Southfield · Realtor ↗</a>
+        <span class="text-slate-200">|</span>
+        <a href="https://www.zillow.com/novi-mi/apartments-2-bedrooms/" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">Novi · Zillow ↗</a>
+        <a href="https://www.apartments.com/condos/novi-mi/garage/" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Novi · Condos ↗</a>
+        <span class="text-slate-200">|</span>
+        <a href="https://www.zillow.com/northville-mi/apartments-2-bedrooms/" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">Northville · Zillow ↗</a>
+        <a href="https://www.apartments.com/condos/northville-mi/garage/" target="_blank" rel="noopener noreferrer"
+           class="whitespace-nowrap px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Northville · Condos ↗</a>
+      </div>
+
+      <!-- Primary App Tabs -->
+      <nav class="mt-2.5 flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Workspace Sections">
+        <button id="tab-explore-btn" type="button" data-tab="explore"
+                class="app-tab whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white shadow-xs">
+          Explore Listings
+          <span id="tab-explore-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">0</span>
+        </button>
+        <button id="tab-choices-btn" type="button" data-tab="choices"
+                class="app-tab whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
+          My Choices &amp; Visits
+          <span id="tab-choices-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">0</span>
+        </button>
+        <button id="tab-learned-btn" type="button" data-tab="learned"
+                class="app-tab whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
+          Learned Preferences &amp; Next Search
+          <span id="tab-learned-dot" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+    <div id="local-fallback-banner" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800 flex flex-wrap items-center justify-between gap-2">
+      <span><strong>Offline / Fallback Mode:</strong> Could not fetch <code class="px-1 bg-white/80 rounded">./listings.json</code> (normal if opened directly via <code class="px-1 bg-white/80 rounded">file://</code>). Using embedded snapshot. Host on GitHub Pages or run <code class="px-1 bg-white/80 rounded">python3 -m http.server</code> to load live JSON updates.</span>
+      <button type="button" onclick="document.getElementById('local-fallback-banner').classList.add('hidden')" class="font-semibold hover:underline">Dismiss</button>
+    </div>
+    <!-- ==================== TAB 1: EXPLORE LISTINGS ==================== -->
+    <div id="tab-explore-panel" class="space-y-5">
+      <!-- KPI Summary Row -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Summary Metrics">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Matching Listings</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpi-count" class="text-2xl sm:text-3xl font-bold text-slate-900">0</span>
+            <span id="kpi-total-sub" class="text-xs text-slate-400">of 28 tracked</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Average Rent</p>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span id="kpi-avg" class="text-2xl sm:text-3xl font-bold text-indigo-600">—</span>
+            <span class="text-xs text-slate-400">/mo</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">All 3 Must-Haves</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpi-perfect" class="text-2xl sm:text-3xl font-bold text-emerald-600">0</span>
+            <span class="text-xs text-slate-400">confirmed 3/3</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Avg Commute (Off-Peak)</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpi-commute" class="text-2xl sm:text-3xl font-bold text-slate-900">—</span>
+            <span id="kpi-spread-sub" class="text-[11px] text-slate-400 truncate">to Denso Dr</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- City / Area Filter Chips -->
+      <section aria-label="City Filter Chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div id="city-chips" class="flex items-center gap-2"></div>
+      </section>
+
+      <!-- Filter Controls Panel -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4" aria-label="Filters and Sorting">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Search -->
+          <div class="space-y-1.5">
+            <label for="search-input" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Search</label>
+            <div class="relative">
+              <input id="search-input" type="text" placeholder="Property, city, feature, note..."
+                     class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+              <span class="absolute left-3 top-2.5 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Max Commute Slider -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="commute-slider" class="text-xs font-semibold text-slate-700 uppercase tracking-wide">
+                Max Drive: <span id="commute-label" class="text-indigo-600 font-bold">25 min</span>
+              </label>
+              <div class="flex gap-1">
+                <button type="button" data-commute="10" class="commute-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">10m</button>
+                <button type="button" data-commute="15" class="commute-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">15m</button>
+                <button type="button" data-commute="20" class="commute-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">20m</button>
+                <button type="button" data-commute="30" class="commute-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">30m+</button>
+              </div>
+            </div>
+            <input id="commute-slider" type="range" min="10" max="30" step="5" value="25"
+                   class="range-slider w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer mt-2" />
+            <p class="text-[11px] text-slate-400">Off-peak drive time to 24777 Denso Dr</p>
+          </div>
+
+          <!-- Property Type & Bathrooms -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label for="type-select" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Type</label>
+              <select id="type-select" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                <option value="all">All Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Condo">Condo</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="bath-select" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Baths</label>
+              <select id="bath-select" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                <option value="2">2+ BA Pref.</option>
+                <option value="1.5">Any (1.5+ BA)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sort -->
+          <div class="space-y-1.5">
+            <label for="sort-select" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Sort By</label>
+            <select id="sort-select" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+              <option value="score">Best Match (Adaptive Score)</option>
+              <option value="commute-asc">Shortest Commute to Denso Dr</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="sqft-desc">Sq Ft: Largest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Budget Sliders & Must-Have Toggles -->
+        <div class="pt-3 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Rent Bounds -->
+          <div class="lg:col-span-5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">
+                Monthly Rent: <span id="rent-label" class="text-indigo-600 font-bold">$1,500 – $2,000</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-preset="1500-2000" class="preset-btn px-2 py-0.5 text-[11px] font-medium rounded-md border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">$1.5k–$2k</button>
+                <button type="button" data-preset="1200-2300" class="preset-btn px-2 py-0.5 text-[11px] font-medium rounded-md border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition">Widen All</button>
+                <button type="button" data-preset="1200-1750" class="preset-btn px-2 py-0.5 text-[11px] font-medium rounded-md border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition">≤ $1,750</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400 w-7">Min</span>
+                <input id="min-rent-slider" type="range" min="1200" max="2100" step="50" value="1500"
+                       class="range-slider w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400 w-7">Max</span>
+                <input id="max-rent-slider" type="range" min="1500" max="2300" step="50" value="2000"
+                       class="range-slider w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Must-Have Checkboxes -->
+          <div class="lg:col-span-5 flex flex-wrap items-center gap-x-3.5 gap-y-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="req-wd" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>In-unit W/D</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="req-parking" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Garage / Covered</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="req-kitchen" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>AC / Updated Kitchen</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 cursor-pointer select-none">
+              <input id="req-shortlist" type="checkbox" class="w-4 h-4 rounded border-amber-300 text-amber-500 focus:ring-amber-400" />
+              <span>Saved/Tour (<span id="shortlist-count">0</span>)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 cursor-pointer select-none">
+              <input id="show-skipped" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-rose-500 focus:ring-rose-400" />
+              <span>Show Skipped (<span id="skipped-count">0</span>)</span>
+            </label>
+          </div>
+
+          <!-- View Toggle & Reset -->
+          <div class="lg:col-span-2 flex items-center justify-end gap-2">
+            <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5" role="group" aria-label="View Mode">
+              <button id="view-cards-btn" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-xs transition">Cards</button>
+              <button id="view-table-btn" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-900 transition">Table</button>
+            </div>
+            <button id="reset-btn" type="button" class="px-2 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Banner & Adaptive Scoring Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+        <p id="results-summary">Loading listings...</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-1.5 font-semibold text-indigo-700 cursor-pointer select-none">
+            <input id="adaptive-toggle" type="checkbox" checked class="w-3.5 h-3.5 rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500" />
+            <span>Adaptive Feedback Scoring</span>
+          </label>
+          <span class="hidden md:inline text-slate-400">• Off-peak drive times via Google Maps</span>
+        </div>
+      </div>
+
+      <!-- Listings Container -->
+      <section id="listings-container" aria-live="polite"></section>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-xs">
+        <h2 class="text-base font-semibold text-slate-900">No listings match these filters</h2>
+        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try widening the rent slider, increasing Max Drive Time, switching Bathrooms to Any (1.5+ BA), or clearing city/must-have filters.</p>
+        <button id="empty-reset-btn" type="button" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-700 transition">Reset Filters</button>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: MY CHOICES & VISITS ==================== -->
+    <div id="tab-choices-panel" class="hidden space-y-5"></div>
+
+    <!-- ==================== TAB 3: LEARNED PREFERENCES & NEXT SEARCH ==================== -->
+    <div id="tab-learned-panel" class="hidden space-y-5"></div>
+
+    <!-- Footer -->
+    <footer class="pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <p>
+        Standalone single-file web app (zero build step, zero backend). Data researched <strong>December 20, 2026</strong> from Zillow, Apartments.com, RentCafe, Redfin, Trulia, ForRent.com, Apartment List, Zumper &amp; property sites.
+        Choices &amp; tour reviews persist locally in <code class="px-1 bg-slate-100 rounded">localStorage</code> — use <strong>Export JSON</strong> to back up or transfer devices.
+      </p>
+      <button id="footer-deploy-btn" type="button" class="text-indigo-600 font-semibold hover:underline whitespace-nowrap text-left sm:text-right">
+        Deploy to GitHub Pages / Netlify →
+      </button>
+    </footer>
+  </main>
+
+  <!-- Sticky Comparison Tray -->
+  <div id="compare-tray" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-sm text-white border-t border-slate-700 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="font-semibold text-indigo-300">Compare (<span id="compare-count">0</span>/3):</span>
+        <div id="compare-chips" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="compare-clear-btn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition">Clear</button>
+        <button id="compare-open-btn" type="button" class="px-4 py-1.5 text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed">
+          Compare Side-by-Side
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Modal -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 id="compare-modal-title" class="text-lg font-bold text-slate-900">Side-by-Side Comparison</h2>
+          <p class="text-xs text-slate-500">Commute anchor: 24777 Denso Dr, Southfield, MI 48033 • Snapshot Dec 20, 2026</p>
+        </div>
+        <button id="compare-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="compare-modal-body" class="p-5 overflow-auto"></div>
+    </div>
+  </div>
+
+  <!-- Quick "Why I Liked Seeing This" Modal -->
+  <div id="like-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="like-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-2">
+        <div>
+          <h2 id="like-modal-title" class="text-base font-bold text-slate-900">Why did this stand out?</h2>
+          <p id="like-modal-sub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="like-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-2">Select what caught your eye</p>
+          <div id="like-tags-container" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <label for="like-note-input" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Quick note (optional)</label>
+          <input id="like-note-input" type="text" placeholder="e.g., Great commute &amp; free carport, ask about 2nd floor unit..."
+                 class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button id="like-skip-btn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 transition">Skip for now</button>
+          <button id="like-save-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+            Save Feedback
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post-Visit Tour Review Modal -->
+  <div id="visit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="visit-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-2">
+        <div>
+          <h2 id="visit-modal-title" class="text-base sm:text-lg font-bold text-slate-900">Post-Visit Tour Review</h2>
+          <p id="visit-modal-sub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="visit-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Date, Verdict, Rating -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="visit-date-input" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Visit Date</label>
+            <input id="visit-date-input" type="date" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Overall Verdict</p>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-verdict="Loved it" class="verdict-btn px-2 py-2 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 transition">Loved it</button>
+              <button type="button" data-verdict="Maybe" class="verdict-btn px-2 py-2 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 transition">Maybe</button>
+              <button type="button" data-verdict="Pass" class="verdict-btn px-2 py-2 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-rose-50 transition">Pass</button>
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Rating (1–5)</p>
+            <div id="visit-rating-stars" class="flex items-center gap-1 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- What I Liked -->
+        <div>
+          <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-2">What I Liked</p>
+          <div id="visit-like-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- What I Disliked / Dealbreakers -->
+        <div>
+          <p class="text-[11px] font-semibold text-rose-700 uppercase tracking-wide mb-2">What I Disliked / Dealbreakers</p>
+          <div id="visit-dislike-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Confirmed Reality Check (updates "Verify" tags!) -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <p class="text-[11px] font-bold text-slate-700 uppercase tracking-wide">Post-Tour Reality Check <span class="font-normal text-slate-400 normal-case">(updates Verify badges on cards)</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="visit-confirmed-rent" class="block text-[11px] font-medium text-slate-600 mb-1">Actual Quoted Base Rent ($/mo)</label>
+              <input id="visit-confirmed-rent" type="number" min="500" max="5000" step="1" placeholder="Leave blank if unchanged"
+                     class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="visit-confirmed-fees" class="block text-[11px] font-medium text-slate-600 mb-1">Confirmed Fees / Parking</label>
+              <input id="visit-confirmed-fees" type="text" placeholder="e.g., $25 carport, $30 trash/water"
+                     class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="visit-confirmed-ensuite" class="block text-[11px] font-medium text-slate-600 mb-1">True En-Suite?</label>
+              <select id="visit-confirmed-ensuite" class="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg">
+                <option value="">Keep listing note</option>
+                <option value="Yes">Confirmed Yes</option>
+                <option value="No">No En-Suite</option>
+                <option value="Verify">Still Verify</option>
+              </select>
+            </div>
+            <div>
+              <label for="visit-confirmed-wd" class="block text-[11px] font-medium text-slate-600 mb-1">In-Unit W/D</label>
+              <select id="visit-confirmed-wd" class="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg">
+                <option value="">No change</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="No">No</option>
+                <option value="Verify">Verify</option>
+              </select>
+            </div>
+            <div>
+              <label for="visit-confirmed-parking" class="block text-[11px] font-medium text-slate-600 mb-1">Covered Parking</label>
+              <select id="visit-confirmed-parking" class="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg">
+                <option value="">No change</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="No">No</option>
+                <option value="Verify">Verify</option>
+              </select>
+            </div>
+            <div>
+              <label for="visit-confirmed-kitchen" class="block text-[11px] font-medium text-slate-600 mb-1">AC / Kitchen</label>
+              <select id="visit-confirmed-kitchen" class="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg">
+                <option value="">No change</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="No">No</option>
+                <option value="Verify">Verify</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour Notes -->
+        <div>
+          <label for="visit-notes-input" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Tour Notes</label>
+          <textarea id="visit-notes-input" rows="3" placeholder="Impressions, noise level, unit # seen, sunlight, parking spot location, questions for leasing..."
+                    class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+        <button id="visit-cancel-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">Cancel</button>
+        <button id="visit-save-btn" type="button" class="px-5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+          Save Tour Review
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Deploy Modal -->
+  <div id="deploy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="deploy-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 id="deploy-modal-title" class="text-lg font-bold text-slate-900">Deploy This Single-File Web App</h2>
+        <button id="deploy-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <p>This app is a <strong>zero-build, single HTML file</strong> with all CSS, data, and JavaScript inlined. All choices, quick feedback, tour reviews, and confirmed overrides persist in your browser via <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">localStorage</code> — use <strong>Export JSON / Import JSON</strong> to move them across devices.</p>
+        <div class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">1. GitHub Pages (Free, 2 minutes)</p>
+            <p>Download this file, rename it <code class="px-1 bg-white border border-slate-200 rounded">index.html</code>, upload it to a GitHub repo, then go to <strong>Settings → Pages → Deploy from branch (main)</strong>.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">2. Netlify Drop (Instant, no Git required)</p>
+            <p>Put this file renamed as <code class="px-1 bg-white border border-slate-200 rounded">index.html</code> inside a folder and drag the folder onto <strong>app.netlify.com/drop</strong> to get a live HTTPS URL in seconds.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">3. Vercel</p>
+            <p>Push the single <code class="px-1 bg-white border border-slate-200 rounded">index.html</code> to a repo and import it in Vercel with Framework Preset set to <strong>Other</strong> and no build command.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Add Listing Modal -->
+  <div id="add-listing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="add-listing-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-2">
+        <div>
+          <h2 id="add-listing-title" class="text-base sm:text-lg font-bold text-slate-900">Add Listing to Local Tracker</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Saves privately in your browser (<code class="px-1 bg-slate-100 rounded">localStorage</code>) and merges cleanly with <code class="px-1 bg-slate-100 rounded">listings.json</code>.</p>
+        </div>
+        <button id="add-listing-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="add-listing-form" class="p-5 overflow-y-auto space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="al-name" class="block font-semibold text-slate-700 mb-1">Property Name *</label>
+            <input id="al-name" required type="text" placeholder="e.g., Woodland Creek Apts" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <div>
+            <label for="al-city" class="block font-semibold text-slate-700 mb-1">City / Area *</label>
+            <input id="al-city" required list="al-city-list" placeholder="Novi" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <datalist id="al-city-list">
+              <option value="Southfield"></option>
+              <option value="Novi"></option>
+              <option value="Northville"></option>
+              <option value="Farmington Hills"></option>
+              <option value="Livonia"></option>
+              <option value="Beverly Hills Border"></option>
+              <option value="Bingham Farms Border"></option>
+              <option value="Lathrup Village"></option>
+              <option value="Royal Oak Border"></option>
+            </datalist>
+          </div>
+        </div>
+        <div>
+          <label for="al-address" class="block font-semibold text-slate-700 mb-1">Street Address</label>
+          <input id="al-address" type="text" placeholder="e.g., 24500 Main St, Novi, MI 48375" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+        <div>
+          <label for="al-url" class="block font-semibold text-slate-700 mb-1">Listing URL *</label>
+          <input id="al-url" required type="url" placeholder="https://www.zillow.com/..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="al-rent" class="block font-semibold text-slate-700 mb-1">Rent ($/mo) *</label>
+            <input id="al-rent" required type="number" min="500" max="6000" value="1750" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <div>
+            <label for="al-type" class="block font-semibold text-slate-700 mb-1">Type</label>
+            <select id="al-type" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+              <option value="Apartment">Apartment</option>
+              <option value="Condo">Condo</option>
+            </select>
+          </div>
+          <div>
+            <label for="al-baths" class="block font-semibold text-slate-700 mb-1">Baths</label>
+            <input id="al-baths" type="number" step="0.5" min="1" max="5" value="2" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg" />
+          </div>
+          <div>
+            <label for="al-sqft" class="block font-semibold text-slate-700 mb-1">Sq Ft</label>
+            <input id="al-sqft" type="number" min="400" max="5000" value="1100" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="al-drive" class="block font-semibold text-slate-700 mb-1">Drive (min)</label>
+            <input id="al-drive" type="number" min="1" max="90" value="18" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg" />
+          </div>
+          <div>
+            <label for="al-wd" class="block font-semibold text-slate-700 mb-1">In-Unit W/D</label>
+            <select id="al-wd" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+              <option value="Verify">Verify</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="al-parking" class="block font-semibold text-slate-700 mb-1">Cov. Parking</label>
+            <select id="al-parking" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+              <option value="Verify">Verify</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="al-kitchen" class="block font-semibold text-slate-700 mb-1">AC / Kitchen</label>
+            <select id="al-kitchen" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+              <option value="Verify">Verify</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="al-notes" class="block font-semibold text-slate-700 mb-1">Highlights / Notes</label>
+          <input id="al-notes" type="text" placeholder="Optional note, promo, or en-suite info" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button id="add-listing-cancel-btn" type="button" class="px-3 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Add to Tracker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 bg-slate-900 text-white text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-lg max-w-sm"></div>
+
+  <script>
+    const COMMUTE_ANCHOR = '24777 Denso Drive, Southfield, MI 48033';
+
+    function mapsDirUrl(originAddress) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originAddress)}&destination=${encodeURIComponent(COMMUTE_ANCHOR)}&travelmode=driving`;
+    }
+
+    const CUSTOM_LISTINGS_KEY = 'southfield_denso_custom_listings_v1';
+    const FALLBACK_LAST_UPDATED = "2026-12-20";
+    const FALLBACK_LISTINGS = [{"id":"swan-harbour","name":"Swan Harbour Apartments","address":"42824 Swan Lake Dr, Northville, MI 48167","city":"Northville","area":"Northville","type":"Apartment","rent":1629,"rentNote":"Base rent (water, sewer & trash incl.)","beds":2,"baths":2,"sqft":1100,"driveMin":20,"driveRange":"20\u201330 min","driveDist":"15.2 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/42824+Swan+Lake+Drive,+Northville,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJ43zwmzWsJIgRMzGEDoy-Wlc!2m2!1d-83.4674036!2d42.4247437!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"RentCafe / Direct","url":"https://www.rentcafe.com/apartments/mi/northville/swan-harbour/default.aspx","wd":"Confirmed","wdDetail":"Washer & dryer in every apartment","parking":"Confirmed","parkingDetail":"FREE carport included with every apartment","kitchen":"Confirmed","kitchenDetail":"Central AC + newly updated apartments","bathNote":"Verify on tour: 2 full baths listed; confirm attached primary bath.","availability":"Available now (multiple units)","highlights":"Lake views \u00b7 Heated pool \u00b7 No dogs (cats OK) \u00b7 4.5/5"},{"id":"harbour-village","name":"Harbour Village Apartments","address":"19200 W Harbour Village Dr, Northville, MI 48167","city":"Northville","area":"Northville","type":"Apartment","rent":1849,"rentNote":"$1,849 (1,125 sf) \u2013 $1,999 (1,300 sf)","beds":2,"baths":2,"sqft":1125,"driveMin":19,"driveRange":"19\u201329 min","driveDist":"15.3 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/19200+West+Harbour+Village+Drive,+Northville,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJr17iYcqtJIgRdb9taVX0cBI!2m2!1d-83.4616897!2d42.4244968!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Trulia / ForRent","url":"https://www.trulia.com/building/harbour-village-apartments-19200-w-harbour-village-dr-northville-mi-48167-1001662998","wd":"Confirmed","wdDetail":"Full-size W/D in every unit","parking":"Confirmed","parkingDetail":"1 carport included with every apartment","kitchen":"Confirmed","kitchenDetail":"Central AC + updated cabinets, counters & appliances","bathNote":"Verify on tour: Split floorplan noted by property; confirm exact en-suite setup.","availability":"Available now (4 2BD/2BA units)","highlights":"Water & trash incl. \u00b7 Private entry \u00b7 Dogs & cats OK"},{"id":"park-place-northville","name":"Park Place of Northville","address":"43001 Northville Place Dr, Northville, MI 48167","city":"Northville","area":"Northville","type":"Apartment","rent":1702,"rentNote":"Base rent ($1,702\u2013$2,007 across 2BD/2BA plans)","beds":2,"baths":2,"sqft":1041,"driveMin":18,"driveRange":"18\u201328 min","driveDist":"14.5 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/43001+Northville+Place+Drive,+Northville,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJw44IuS2sJIgRxBWZrGvMp1s!2m2!1d-83.468160799999993!2d42.4353601!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Trulia","url":"https://www.trulia.com/building/park-place-of-northville-43001-northville-place-dr-northville-mi-48167-1002195044","wd":"Confirmed","wdDetail":"Washer/dryer featured in listing","parking":"Verify","parkingDetail":"Verify covered/carport option & fee on tour","kitchen":"Confirmed","kitchenDetail":"AC + granite countertops & high-end appliances","bathNote":"Verify on tour: Multiple 2BD/2BA plans (1,041\u20131,202 sf); confirm en-suite.","availability":"Available now (29+ 2BD/2BA units)","highlights":"High inventory \u00b7 Fitness center & lounge \u00b7 Pets OK"},{"id":"olde-orchard-c","name":"24632 Olde Orchard St #C","address":"24632 Olde Orchard St, #C, Novi, MI 48375","city":"Novi","area":"Novi","type":"Condo","rent":1850,"rentNote":"Base rent (gas & water included!)","beds":2,"baths":2,"sqft":1300,"driveMin":16,"driveRange":"16\u201326 min","driveDist":"11.8 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/24632+Olde+Orchard+Street,+Novi,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJEVLKOTiuJIgRPscoXCibSkg!2m2!1d-83.4410846!2d42.470211!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Zillow / HotPads","url":"https://www.zillow.com/homedetails/24632-Olde-Orchard-St-C-Novi-MI-48375/466431589_zpid/","wd":"Confirmed","wdDetail":"In-unit washer & dryer included","parking":"Verify","parkingDetail":"Off-street parking (verify if covered/carport)","kitchen":"Confirmed","kitchenDetail":"Central AC + updated HVAC & updated appliances","bathNote":"Verify on tour: 2 full baths; confirm en-suite layout.","availability":"Available now (min 2-yr lease)","highlights":"Gas & water incl. \u00b7 Finished basement w/ 2nd kitchen \u00b7 No pets"},{"id":"pavilion-court","name":"Pavilion Court Apartment Homes","address":"22675 Pavilion Dr, Novi, MI 48375","city":"Novi","area":"Novi","type":"Apartment","rent":1500,"rentNote":"Base rent ($1,500\u2013$1,575; $250 Look & Lease off)","beds":2,"baths":2,"sqft":1140,"driveMin":16,"driveRange":"16\u201326 min","driveDist":"12.3 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/22675+Pavilion+Drive,+Novi,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJR-Fl9xOuJIgRpirf0zrPW5M!2m2!1d-83.4384003!2d42.456238!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Zillow / ForRent","url":"https://www.zillow.com/apartments/novi-mi/pavilion-court-apartment-homes/5XtPRN/","wd":"Confirmed","wdDetail":"Side-by-side in-unit washer & dryer","parking":"Confirmed","parkingDetail":"Covered parking available (verify fee)","kitchen":"Verify","kitchenDetail":"AC available; SS appliances & plank floors in select homes","bathNote":"Verify on tour: 2 full baths (1,140\u20131,190 sf); confirm en-suite.","availability":"Available now (10+ units)","highlights":"Strong Novi value \u00b7 $250 rent credit \u00b7 Near I-275 & Life Time"},{"id":"heights-of-novi","name":"Heights of Novi Apartments","address":"22123 Solomon Blvd, Novi, MI 48375","city":"Novi","area":"Novi","type":"Apartment","rent":1569,"rentNote":"Base rent ($1,569\u2013$1,699 across 1,100\u20131,200 sf)","beds":2,"baths":2,"sqft":1100,"driveMin":16,"driveRange":"16\u201326 min","driveDist":"12.1 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=22123%20Solomon%20Blvd%2C%20Novi%2C%20MI%2048375&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Zillow / Trulia","url":"https://www.zillow.com/apartments/novi-mi/heights-of-novi-apartments/5XqNsj/","wd":"Confirmed","wdDetail":"Full-size in-unit washer & dryer","parking":"Confirmed","parkingDetail":"Covered carport parking available (verify fee)","kitchen":"Verify","kitchenDetail":"Air conditioning listed; verify central AC & kitchen finish","bathNote":"Verify on tour: The Concord 2BD/2BA; confirm attached bath.","availability":"Dec 29 & Jan 12, 2027","highlights":"Private entry \u00b7 Tennis & pool \u00b7 $500 off promo noted"},{"id":"edge-at-novi","name":"Edge at Novi","address":"42101 Fountain Park Dr N, Novi, MI 48375","city":"Novi","area":"Novi","type":"Apartment","rent":1724,"rentNote":"Base rent ($1,724 Upper / $1,749 Lower)","beds":2,"baths":2,"sqft":1150,"driveMin":17,"driveRange":"17\u201327 min","driveDist":"12.6 mi","driveRoute":"I-696 E","driveUrl":"https://www.google.com/maps/dir/42101+Fountain+Park+Drive+North,+Novi,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sIjISMAoUChIJQymnoPiuJIgRq-Am8iyF6DcQ9cgCKhQKEgkNE-YYVq4kiBFtSclNdKWTjg!2m2!1d-83.465205799999993!2d42.476352!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Apartments.com","url":"https://www.apartments.com/edge-at-novi-novi-mi-novi-mi/0gd9jg2/","wd":"Confirmed","wdDetail":"In-unit washer & dryer","parking":"Verify","parkingDetail":"Verify covered/carport option on tour","kitchen":"Verify","kitchenDetail":"Verify central AC & renovated kitchen finishes","bathNote":"Verify on tour: 2 full baths (1,100\u20131,150 sf); confirm en-suite.","availability":"Available now (4 2BD/2BA units)","highlights":"Walk-in closets \u00b7 Patio \u00b7 Near Novi Town Center"},{"id":"creekside-fh","name":"Creekside of Farmington Hills","address":"22295 Indian Creek Dr, Farmington Hills, MI 48335","city":"Farmington Hills","area":"Farmington Hills","type":"Apartment","rent":1749,"rentNote":"$1,749\u2013$1,960 std \u00b7 $2,034 upgraded","beds":2,"baths":2,"sqft":1200,"driveMin":18,"driveRange":"18\u201326 min","driveDist":"9.1 mi","driveRoute":"M-5 E & Telegraph Rd","driveUrl":"https://www.google.com/maps/dir/22295+Indian+Creek+Drive,+Farmington+Hills,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJD7aI7ZmxJIgRjjm8QkfqyZo!2m2!1d-83.388888799999989!2d42.4520639!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Apartments.com / Trulia","url":"https://www.apartments.com/creekside-of-farmington-hills-apartments-farmington-hills-mi/0sh4d00/","wd":"Confirmed","wdDetail":"Full-size in-home washer & dryer","parking":"Confirmed","parkingDetail":"Complimentary covered parking included","kitchen":"Confirmed","kitchenDetail":"Central AC + fully equipped kitchen (upgraded units avail.)","bathNote":"Verify on tour: Brookside 1,200 sf 2BD/2BA; confirm en-suite.","availability":"Available now (6+ units)","highlights":"Free carport \u00b7 Pickleball/tennis \u00b7 Easy I-275/I-696/M-5"},{"id":"edge-fh","name":"Edge at Farmington Hills","address":"29925 Summit Dr, Farmington Hills, MI 48334","city":"Farmington Hills","area":"Farmington Hills","type":"Apartment","rent":2055,"rentNote":"Slightly over $2k cap (FAQ notes $1,975\u2013$1,999+)","beds":2,"baths":2,"sqft":1675,"driveMin":9,"driveRange":"9\u201315 min","driveDist":"5.0 mi","driveRoute":"M-10 S","driveUrl":"https://www.google.com/maps/dir/29925+Summit+Drive,+Farmington+Hills,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJB86OJgS6JIgR9GNTnC_FeFQ!2m2!1d-83.3432038!2d42.5196864!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Zillow / RentCafe","url":"https://www.zillow.com/apartments/farmington-hills-mi/edge-at-farmington-hills-farmington-hills-mi/CkBYys/","wd":"Confirmed","wdDetail":"Washer & dryer in every apartment home","parking":"Confirmed","parkingDetail":"Carport available (verify monthly fee)","kitchen":"Confirmed","kitchenDetail":"Central heat/AC + fully updated quartz kitchen","bathNote":"Verify on tour: Spacious 1,675 sf 2BD/2BA; confirm en-suite.","availability":"Available now & Jan 3/10, 2027","highlights":"Only 9 min to Denso \u00b7 Gated \u00b7 Rated 4.5/5"},{"id":"14-mile-206","name":"32023 W 14 Mile Rd #206","address":"32023 W 14 Mile Rd, Apt 206, Farmington Hills, MI 48334","city":"Farmington Hills","area":"Farmington Hills","type":"Condo","rent":1800,"rentNote":"Base rent; fees may apply","beds":2,"baths":2,"sqft":1505,"driveMin":12,"driveRange":"12\u201318 min","driveDist":"6.3 mi","driveRoute":"M-10 S / Local","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=32023%20W%2014%20Mile%20Rd%2C%20Farmington%20Hills%2C%20MI%2048334&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Trulia / Zillow","url":"https://www.trulia.com/building/32023-w-14-mile-rd-32023-w-forteen-mile-rd-farmington-hills-mi-48334-1146987860","wd":"Confirmed","wdDetail":"Washer & dryer in unit","parking":"Confirmed","parkingDetail":"Carport parking included","kitchen":"Verify","kitchenDetail":"Central AC confirmed; verify kitchen update level","bathNote":"Verify on tour: 2 full baths; en-suite layout not specified.","availability":"Earliest Jan 16, 2027","highlights":"Large 1,505 sf condo \u00b7 Pet-friendly"},{"id":"canterbury-park","name":"Canterbury Park Apartments","address":"19400 Mayfield Ave, Livonia, MI 48152","city":"Livonia","area":"Livonia","type":"Apartment","rent":1570,"rentNote":"Base rent ($1,570\u2013$1,820 for 2BD/2BA)","beds":2,"baths":2,"sqft":1100,"driveMin":17,"driveRange":"17\u201324 min","driveDist":"8.8 mi","driveRoute":"8 Mile Rd & Telegraph Rd","driveUrl":"https://www.google.com/maps/dir/19400+Mayfield+Avenue,+Livonia,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJ38yC3c-zJIgRHhTLQEFmE6c!2m2!1d-83.3696464!2d42.4276578!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Village Green / Trulia","url":"https://villagegreen.com/mi/livonia/canterbury-park/","wd":"Confirmed","wdDetail":"Private laundry room w/ full-size side-by-side W/D","parking":"Verify","parkingDetail":"Verify covered/carport option & fee on tour","kitchen":"Verify","kitchenDetail":"Wood-grain vinyl kitchen flooring; verify central AC & counters","bathNote":"Verify on tour: Oversized bedrooms w/ walk-ins; confirm en-suite.","availability":"Available now (Trulia updated Dec 20)","highlights":"Wooded views \u00b7 Outdoor pool & kitchen \u00b7 Livonia schools"},{"id":"n-park-201","name":"16150 N Park Dr #201","address":"16150 N Park Dr, Apt 201, Southfield, MI 48075","city":"Southfield","area":"Southfield","type":"Condo","rent":1750,"rentNote":"Base rent; fees may apply","beds":2,"baths":2,"sqft":1602,"driveMin":10,"driveRange":"10\u201315 min","driveDist":"6.8 mi","driveRoute":"M-10 N","driveUrl":"https://www.google.com/maps/dir/16150+North+Park+Drive,+Southfield,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sIjESLwoUChIJOXwKiafJJIgRZefvkqawrNsQln4qFAoSCSsEmxCnySSIEWRqw9QciVDa!2m2!1d-83.2080733!2d42.4563583!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Zillow / Redfin","url":"https://www.zillow.com/homedetails/16150-N-Park-Dr-APT-201-Southfield-MI-48075/24610936_zpid/","wd":"Confirmed","wdDetail":"Washer & dryer in unit","parking":"Confirmed","parkingDetail":"1-car detached garage included","kitchen":"Confirmed","kitchenDetail":"Central air, fresh paint/carpet & dishwasher","bathNote":"Confirmed en-suite: Primary bedroom has private master bathroom; 2nd full bath.","availability":"Available now","highlights":"Pets OK \u00b7 Pool & clubhouse \u00b7 10 min via M-10 N"},{"id":"monticello","name":"Monticello Apartments","address":"22700 Civic Center Dr, Southfield, MI 48033","city":"Southfield","area":"Southfield","type":"Apartment","rent":1780,"rentNote":"Base rent ($1,780\u2013$2,054 for 2BD/2BA)","beds":2,"baths":2,"sqft":1200,"driveMin":7,"driveRange":"7\u201310 min","driveDist":"1.9 mi","driveRoute":"Civic Center Dr","driveUrl":"https://www.google.com/maps/dir/22700+Civic+Center+Drive,+Southfield,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJ5_5Lrci3JIgRXeWTqtQtUnc!2m2!1d-83.2669915!2d42.480415699999995!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"RentCafe / Homes.com","url":"https://www.rentcafe.com/apartments/mi/southfield/monticello-apartments/default.aspx","wd":"Confirmed","wdDetail":"Full-size in-home W/D in every unit","parking":"Confirmed","parkingDetail":"Covered carports available ($20/mo)","kitchen":"Confirmed","kitchenDetail":"Central air + renovated fully equipped kitchen","bathNote":"Verify on tour: En-suite vs. hallway layout not detailed.","availability":"GA6 Jan 31, 2027 \u00b7 HB5 Feb 10, 2027","highlights":"7 min to Denso \u00b7 Lock 2026 rate thru 2028 by 12/31"},{"id":"addison","name":"The Addison at Southfield","address":"26300 Berg Rd, Southfield, MI 48033","city":"Southfield","area":"Southfield","type":"Apartment","rent":1715,"rentNote":"Total price ($1,715\u2013$1,815; base $1,616+)","beds":2,"baths":2,"sqft":1000,"driveMin":6,"driveRange":"6\u20139 min","driveDist":"1.6 mi","driveRoute":"Denso Dr","driveUrl":"https://www.google.com/maps/dir/26300+Berg+Road,+Southfield,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJRwBHGLq3JIgRs8mYCzcxeGg!2m2!1d-83.2779341!2d42.4824814!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Apartments.com / RentCafe","url":"https://www.apartments.com/the-addison-at-southfield-southfield-mi/l09dw6f/","wd":"Confirmed","wdDetail":"In-unit W/D in select/renovated units","parking":"Confirmed","parkingDetail":"Covered carport available (verify monthly fee)","kitchen":"Confirmed","kitchenDetail":"Renovated stainless steel appliances & wood-style floors","bathNote":"Verify on tour: B1 2BD/2BA plan; confirm en-suite.","availability":"Now ($1,815) \u00b7 Jan 22 ($1,715)","highlights":"6 min to Denso \u00b7 Rated 4.0/5 (50 reviews)"},{"id":"village-club-franklin","name":"Village Club on Franklin","address":"27525 Franklin Rd, Southfield, MI 48034","city":"Southfield","area":"Bingham Farms Border","type":"Apartment","rent":1740,"rentNote":"Base rent ($1,740\u2013$1,870 for 2BD/2BA)","beds":2,"baths":2,"sqft":1025,"driveMin":5,"driveRange":"5\u20138 min","driveDist":"1.4 mi","driveRoute":"Franklin Rd","driveUrl":"https://www.google.com/maps/dir/27525+Franklin+Road,+Southfield,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJnad9Dgq3JIgR7RLdeHWQ840!2m2!1d-83.2937429!2d42.488095!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Zillow / RentCafe","url":"https://www.zillow.com/apartments/southfield-mi/village-club-on-franklin/5Xrn5h/","wd":"Confirmed","wdDetail":"In-unit washer & dryer","parking":"Confirmed","parkingDetail":"Carports available (fee applies)","kitchen":"Verify","kitchenDetail":"Central AC confirmed; verify kitchen finish","bathNote":"Verify on tour: 2 full baths; confirm en-suite.","availability":"Available Dec 16 / Jan 5\u201315, 2027","highlights":"Shortest commute (5 min!) \u00b7 Pool, hot tub & sauna"},{"id":"franklin-pointe","name":"26484 Franklin Pointe Dr","address":"26484 Franklin Pointe Dr, Southfield, MI 48034","city":"Southfield","area":"Bingham Farms Border","type":"Condo","rent":1700,"rentNote":"Base rent ($2,550 deposit, $300 cleaning fee)","beds":2,"baths":2,"sqft":1287,"driveMin":6,"driveRange":"6\u20139 min","driveDist":"1.8 mi","driveRoute":"Franklin Rd","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=26484%20Franklin%20Pointe%20Dr%2C%20Southfield%2C%20MI%2048034&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Apartments.com / Zillow","url":"https://www.apartments.com/26484-franklin-pointe-dr-southfield-mi/kjgg64b/","wd":"Confirmed","wdDetail":"Laundry in unit","parking":"Confirmed","parkingDetail":"Designated carport space #115 included","kitchen":"Verify","kitchenDetail":"Forced air heating/cooling; verify kitchen updates","bathNote":"Verify on tour: 2 full baths; en-suite layout not stated.","availability":"Available Dec 20, 2026","highlights":"Private entry \u00b7 Gas fireplace \u00b7 No pets/smoking"},{"id":"park-lane","name":"Park Lane Apartments","address":"23344 Park Place Dr, Southfield, MI 48033","city":"Southfield","area":"Southfield","type":"Apartment","rent":1790,"rentNote":"Total monthly price ($1,770\u2013$1,900/mo)","beds":2,"baths":2,"sqft":1200,"driveMin":7,"driveRange":"7\u201311 min","driveDist":"2.1 mi","driveRoute":"Civic Center / 10 Mile","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=23344%20Park%20Place%20Dr%2C%20Southfield%2C%20MI%2048033&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Zillow","url":"https://www.zillow.com/apartments/southfield-mi/park-lane-apartments/CkBG6K/","wd":"Confirmed","wdDetail":"In-unit washer & dryer","parking":"Confirmed","parkingDetail":"Covered parking listed (verify fee)","kitchen":"Verify","kitchenDetail":"Verify central AC & kitchen finish on tour","bathNote":"Verify on tour: 2 full baths; confirm attached primary bath.","availability":"Available now (multiple units)","highlights":"Total price includes required monthly fees"},{"id":"radius-10-mile","name":"Radius at Ten Mile","address":"23741 Pond Rd, Southfield, MI 48033","city":"Southfield","area":"Southfield","type":"Apartment","rent":1553,"rentNote":"Base rent ($1,553\u2013$1,643 for 2BD/2BA)","beds":2,"baths":2,"sqft":1317,"driveMin":7,"driveRange":"7\u201311 min","driveDist":"2.3 mi","driveRoute":"10 Mile Rd / Telegraph","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=23741%20Pond%20Rd%2C%20Southfield%2C%20MI%2048033&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"ForRent.com / Trulia","url":"https://www.forrent.com/mi/southfield/radius-at-ten-mile/v3tt79f","wd":"Confirmed","wdDetail":"Full-size washer & dryer","parking":"Confirmed","parkingDetail":"Assigned covered parking (verify fee)","kitchen":"Verify","kitchenDetail":"AC + open kitchen; upgraded units 101\u2013108 available","bathNote":"Verify on tour: Double-sink vanity listed; confirm en-suite.","availability":"Available now (Unit 616 $1,643; 117 $1,553)","highlights":"2.5BA townhomes also avail. ($1,792\u2013$2,170)"},{"id":"st-james-25504","name":"25504 St. James","address":"25504 Saint James, Southfield, MI 48075","city":"Southfield","area":"Southfield","type":"Condo","rent":2000,"rentNote":"$2,000 Apt List / $2,100\u2013$2,209 other sites","beds":2,"baths":2,"sqft":1078,"driveMin":8,"driveRange":"8\u201313 min","driveDist":"3.9 mi","driveRoute":"Civic Center Dr","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=25504%20Saint%20James%2C%20Southfield%2C%20MI%2048075&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Apartment List / Rentler","url":"https://www.apartmentlist.com/mi/southfield/25504-st-james","wd":"Confirmed","wdDetail":"In-unit washer & dryer included","parking":"Confirmed","parkingDetail":"Garage parking included","kitchen":"Verify","kitchenDetail":"New flooring & dishwasher; verify central AC","bathNote":"Confirmed en-suite: Primary bedroom has en-suite bath & walk-in closet.","availability":"Available now","highlights":"Water, trash, lawn & snow included \u00b7 No pets"},{"id":"corner-place","name":"Corner Place Apartments","address":"30300 Southfield Rd, Southfield, MI 48076","city":"Southfield","area":"Beverly Hills Border","type":"Apartment","rent":1725,"rentNote":"Signature 2BD/2BA ($1,675 std / $1,725 Sig)","beds":2,"baths":2,"sqft":1500,"driveMin":12,"driveRange":"12\u201318 min","driveDist":"7.0 mi","driveRoute":"Southfield Rd","driveUrl":"https://www.google.com/maps/dir/30300+Southfield+Road,+Southfield,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJ0VsfsNvHJIgRi1s-3WLAYXU!2m2!1d-83.2218233!2d42.5140915!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"RentCafe / Direct","url":"https://www.rentcafe.com/apartments/mi/southfield/country-corner/default.aspx","wd":"Confirmed","wdDetail":"Full-size LG ThinQ W/D (Signature units)","parking":"Confirmed","parkingDetail":"Complimentary carport included","kitchen":"Confirmed","kitchenDetail":"AC + designer shaker/granite kitchen","bathNote":"Verify on tour: Tiled baths featured; confirm en-suite.","availability":"Limited (3 units left)","highlights":"Gated \u00b7 Rated 4.5/5 (58 reviews)"},{"id":"42-west","name":"42 West Apartments","address":"18248 W 12 Mile Rd, Southfield, MI 48076","city":"Southfield","area":"Beverly Hills Border","type":"Apartment","rent":1899,"rentNote":"2BD/2BA base rent (2BD/1.5BA from $1,862)","beds":2,"baths":2,"sqft":990,"driveMin":11,"driveRange":"11\u201317 min","driveDist":"6.2 mi","driveRoute":"12 Mile Rd / Southfield Rd","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=18248%20W%2012%20Mile%20Rd%2C%20Southfield%2C%20MI%2048076&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Redfin / Direct","url":"https://www.redfin.com/MI/Southfield/42-West-Apartments/apartment/177353634","wd":"Confirmed","wdDetail":"In-unit laundry","parking":"Confirmed","parkingDetail":"Detached garage listed (verify monthly fee)","kitchen":"Confirmed","kitchenDetail":"Granite counters & SS appliances (verify central AC)","bathNote":"Verify on tour: 2 full baths; confirm attached primary bath.","availability":"6 units available now","highlights":"Promo: 50% off first 2 months of 2027 by 12/31"},{"id":"lathrup-court","name":"Lathrup Court Apartments","address":"17440 W 11 Mile Rd, Lathrup Village, MI 48076","city":"Lathrup Village","area":"Lathrup Village","type":"Apartment","rent":1949,"rentNote":"Base rent ($1,949\u2013$2,020/mo)","beds":2,"baths":2.5,"sqft":1264,"driveMin":8,"driveRange":"8\u201314 min","driveDist":"5.4 mi","driveRoute":"I-696 W","driveUrl":"https://www.google.com/maps/dir/17440+West+Eleven+Mile+Road,+Lathrup+Village,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sIjISMAoUChIJgR3s_GfIJIgRlCuwMObOb2oQoIgBKhQKEgmH7atDZ8gkiBGOOfV9RAhJvg!2m2!1d-83.2175536!2d42.4886565!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"Apartments.com","url":"https://www.apartments.com/lathrup-court-apartments-lathrup-village-mi/nqz840q/","wd":"Confirmed","wdDetail":"Washer & dryer listed","parking":"Verify","parkingDetail":"Confirm covered/garage parking option","kitchen":"Verify","kitchenDetail":"Built 2019 w/ AC; verify central AC & kitchen finish","bathNote":"Verify on tour: 2.5 BA likely includes en-suite bath(s) + powder room.","availability":"Available soon (confirm move-in)","highlights":"2019 boutique 8-unit building \u00b7 $500 off 1st month"},{"id":"cranbrook-centre","name":"Cranbrook Centre","address":"18333 South Dr, Southfield, MI 48076","city":"Southfield","area":"Beverly Hills Border","type":"Apartment","rent":1625,"rentNote":"Base rent ($1,625\u2013$1,975/mo)","beds":2,"baths":2,"sqft":1161,"driveMin":11,"driveRange":"11\u201317 min","driveDist":"6.4 mi","driveRoute":"Southfield Rd","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=18333%20South%20Dr%2C%20Southfield%2C%20MI%2048076&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"RentCafe / Direct","url":"https://www.rentcafe.com/apartments/mi/southfield/cranbrook-centre/default.aspx","wd":"Verify","wdDetail":"W/D in select homes only (confirm unit #)","parking":"Verify","parkingDetail":"Confirm carport/covered availability","kitchen":"Confirmed","kitchenDetail":"Central heat/AC + quartz counters in select units","bathNote":"Verify on tour: 2 full baths; confirm en-suite.","availability":"Available now (152 $1,875, 175R $1,975)","highlights":"Rated 4.5/5 (21 reviews) \u00b7 Pool & clubhouse"},{"id":"camelot-ro","name":"Camelot Apartments","address":"3134-3168 Greenfield Rd, Royal Oak, MI 48073","city":"Royal Oak","area":"Royal Oak Border","type":"Apartment","rent":1695,"rentNote":"$1,695\u2013$1,725 (heat & water included)","beds":2,"baths":2,"sqft":1100,"driveMin":14,"driveRange":"14\u201321 min","driveDist":"7.8 mi","driveRoute":"Greenfield Rd","driveUrl":"https://www.google.com/maps/dir/3134+Greenfield+Road,+Royal+Oak,+MI,+USA/24777+Denso+Drive,+Southfield,+MI,+USA/data=!4m14!4m13!1m5!1m1!19sChIJVY_zpi7GJIgRa49HCtxG8eg!2m2!1d-83.2021711!2d42.5118894!1m5!1m1!19sChIJmWKxCKq3JIgRoiGaIi2JssU!2m2!1d-83.293183!2d42.476708699999996!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","source":"ForRent.com","url":"https://www.forrent.com/mi/royal-oak/camelot-apartments/epj305p","wd":"No","wdDetail":"Shared on-site laundry facilities only","parking":"Verify","parkingDetail":"Free parking incl. (verify covered option)","kitchen":"Confirmed","kitchenDetail":"Modern kitchen w/ granite counters (verify central AC)","bathNote":"Verify on tour: 2 full baths; confirm en-suite.","availability":"Verify availability (request tour)","highlights":"Heat & water incl. \u00b7 Family-owned 40+ yrs"},{"id":"lancaster-hills","name":"Lancaster Hills","address":"29235 Lancaster Dr, Southfield, MI 48034","city":"Southfield","area":"Bingham Farms Border","type":"Apartment","rent":1580,"rentNote":"Total price ($1,580\u2013$1,910/mo)","beds":2,"baths":2,"sqft":1330,"driveMin":6,"driveRange":"6\u201310 min","driveDist":"2.1 mi","driveRoute":"Franklin Rd / 12 Mile","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=29235%20Lancaster%20Dr%2C%20Southfield%2C%20MI%2048034&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Apartments.com / Direct","url":"https://www.apartments.com/lancaster-hills-southfield-mi/gs9ne3x/","wd":"No","wdDetail":"On-site laundry facilities only","parking":"Confirmed","parkingDetail":"Carport parking available (verify fee)","kitchen":"Verify","kitchenDetail":"Renovated homes avail.; verify central AC & kitchen","bathNote":"Verify on tour: 2 full baths; confirm en-suite.","availability":"Available now (multiple units)","highlights":"Rated 4.8/5 \u00b7 Promo SNOAPFEE waives $65 app fee"},{"id":"lahser-23568","name":"23568 Lahser Rd","address":"23568 Lahser Rd, Southfield, MI 48033","city":"Southfield","area":"Southfield","type":"Condo","rent":1599,"rentNote":"$1,599 ForRent / $1,700 Zillow (verify status)","beds":2,"baths":1.5,"sqft":1217,"driveMin":6,"driveRange":"6\u201310 min","driveDist":"2.1 mi","driveRoute":"Lahser Rd","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=23568%20Lahser%20Rd%2C%20Southfield%2C%20MI%2048033&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"ForRent.com / Zillow","url":"https://www.forrent.com/mi/southfield/23568-lahser-rd/34tez6g","wd":"Confirmed","wdDetail":"First-floor laundry with W/D included","parking":"Confirmed","parkingDetail":"Carport access included","kitchen":"Confirmed","kitchenDetail":"Central AC + remodeled kitchen (SS appliances)","bathNote":"1.5 BA only: Verify if primary connects to single full bath.","availability":"Verify status (mixed portal activity)","highlights":"Townhouse-style condo \u00b7 Bonus office \u00b7 No pets"},{"id":"summerdale-26533","name":"26533 Summerdale Dr","address":"26533 Summerdale Dr, Southfield, MI 48033","city":"Southfield","area":"Southfield","type":"Condo","rent":1800,"rentNote":"Base rent (water, trash, snow incl.)","beds":2,"baths":1.5,"sqft":1120,"driveMin":5,"driveRange":"5\u20138 min","driveDist":"1.5 mi","driveRoute":"Telegraph Rd","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=26533%20Summerdale%20Dr%2C%20Southfield%2C%20MI%2048033&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Zumper / Trulia","url":"https://www.zumper.com/address/26533-summerdale-dr-southfield-mi-48033-usa","wd":"Confirmed","wdDetail":"Washer & dryer included in unit","parking":"Confirmed","parkingDetail":"Attached garage included","kitchen":"Verify","kitchenDetail":"Central A/C + 2025 water heater (verify kitchen)","bathNote":"1.5 BA only: Oversized full bath + half bath.","availability":"Available now (updated Dec 2026)","highlights":"Finished basement + bonus room \u00b7 Attached garage"},{"id":"12-mile-102","name":"19637 W 12 Mile Rd #102","address":"19637 W 12 Mile Rd, #102, Southfield, MI 48076","city":"Southfield","area":"Beverly Hills Border","type":"Condo","rent":1350,"rentNote":"Below $1.5k target (water, HOA, carport incl.)","beds":2,"baths":2,"sqft":1008,"driveMin":10,"driveRange":"10\u201315 min","driveDist":"5.5 mi","driveRoute":"12 Mile Rd","driveUrl":"https://www.google.com/maps/dir/?api=1&origin=19637%20W%2012%20Mile%20Rd%2C%20Southfield%2C%20MI%2048076&destination=24777%20Denso%20Drive%2C%20Southfield%2C%20MI%2048033&travelmode=driving","source":"Zumper","url":"https://www.zumper.com/apartments-for-rent/southfield-mi/2-beds","wd":"No","wdDetail":"On-site laundry only","parking":"Confirmed","parkingDetail":"Assigned carport included","kitchen":"Confirmed","kitchenDetail":"2019 remodel: quartz counters, SS appliances, LVP","bathNote":"Verify on tour: 2 baths w/ Jacuzzi tub; confirm en-suite.","availability":"Available now","highlights":"Furnished \u00b7 Below-budget value option"}];
+    let LAST_UPDATED = FALLBACK_LAST_UPDATED;
+    let LISTINGS = [];
+
+    function loadCustomListings() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_LISTINGS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomListings(arr) {
+      try { localStorage.setItem(CUSTOM_LISTINGS_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function mergeListings(baseListings) {
+      const custom = loadCustomListings();
+      const seen = new Set(baseListings.map(l => l.id));
+      const uniqueCustom = custom.filter(c => c && c.id && !seen.has(c.id));
+      return [...uniqueCustom, ...baseListings];
+    }
+
+    const CITY_CHIPS = [
+      'All', 'Southfield', 'Novi', 'Northville', 'Farmington Hills',
+      'Livonia', 'Beverly Hills Border', 'Bingham Farms Border', 'Lathrup Village', 'Royal Oak Border'
+    ];
+
+    const QUICK_LIKE_TAGS = [
+      'En-suite bath', 'Spacious sq ft', 'Attached/covered parking',
+      'Modern kitchen', 'Short commute', 'Quiet/layout',
+      'Great price/promo', 'Location/area', 'Balcony/light'
+    ];
+
+    const TOUR_LIKE_TAGS = [
+      ...QUICK_LIKE_TAGS,
+      'Good water pressure', 'Clean building', 'Easy parking',
+      'Responsive staff', 'Safe area', 'Bright/natural light'
+    ];
+
+    const TOUR_DISLIKE_TAGS = [
+      'Small/dated kitchen', 'No true en-suite', 'Road/neighbor noise',
+      'Hidden fees', 'Tight/uncovered parking', 'Dated building',
+      'Weak AC/heat', 'Longer feel commute'
+    ];
+
+    const STATUS_META = {
+      visited: { label: 'Visited', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      tour: { label: 'Want to Tour', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+      saved: { label: 'Saved', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+      skipped: { label: 'Skipped', cls: 'bg-slate-100 text-slate-600 border-slate-200' }
+    };
+
+    const FEEDBACK_KEY = 'southfield_denso_rentals_feedback_v3';
+    const ADAPTIVE_KEY = 'southfield_denso_rentals_adaptive_v3';
+
+    function emptyRecord() {
+      return {
+        status: null,
+        updatedAt: null,
+        likeTags: [],
+        likeNote: '',
+        visitDate: '',
+        verdict: '',
+        rating: 0,
+        dislikeTags: [],
+        tourNotes: '',
+        confirmedRent: '',
+        confirmedFees: '',
+        confirmedEnSuite: '',
+        confirmedWd: '',
+        confirmedParking: '',
+        confirmedKitchen: ''
+      };
+    }
+
+    function loadFeedbackStore() {
+      try {
+        const raw = localStorage.getItem(FEEDBACK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.records) return parsed;
+        }
+        // Migrate legacy shortlist sets cleanly
+        const migrated = { records: {} };
+        const legacyV2 = localStorage.getItem('southfield_denso_rentals_shortlist_v2');
+        const legacyV1 = localStorage.getItem('southfield_rentals_shortlist_v1');
+        const legacyIds = legacyV2 ? JSON.parse(legacyV2) : (legacyV1 ? JSON.parse(legacyV1) : []);
+        if (Array.isArray(legacyIds)) {
+          legacyIds.forEach(id => {
+            migrated.records[id] = { ...emptyRecord(), status: 'saved', updatedAt: new Date().toISOString() };
+          });
+        }
+        return migrated;
+      } catch (e) {
+        return { records: {} };
+      }
+    }
+
+    function saveFeedbackStore() {
+      try {
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(state.feedback));
+      } catch (e) {}
+    }
+
+    function loadAdaptivePref() {
+      try {
+        const raw = localStorage.getItem(ADAPTIVE_KEY);
+        return raw === null ? true : raw === 'true';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function getRec(id) {
+      return state.feedback.records[id] || null;
+    }
+
+    function ensureRec(id) {
+      if (!state.feedback.records[id]) {
+        state.feedback.records[id] = emptyRecord();
+      }
+      return state.feedback.records[id];
+    }
+
+    function getEffectiveItem(item) {
+      const rec = getRec(item.id);
+      if (!rec) {
+        return {
+          ...item,
+          effRent: item.rent,
+          effWd: item.wd,
+          effParking: item.parking,
+          effKitchen: item.kitchen,
+          effBathNote: item.bathNote,
+          hasOverrides: false
+        };
+      }
+      const parsedRent = rec.confirmedRent ? parseInt(rec.confirmedRent, 10) : NaN;
+      const effRent = !isNaN(parsedRent) && parsedRent > 0 ? parsedRent : item.rent;
+      const effWd = rec.confirmedWd || item.wd;
+      const effParking = rec.confirmedParking || item.parking;
+      const effKitchen = rec.confirmedKitchen || item.kitchen;
+      let effBathNote = item.bathNote;
+      if (rec.confirmedEnSuite === 'Yes') effBathNote = 'Tour-confirmed: En-suite primary bathroom attached.';
+      else if (rec.confirmedEnSuite === 'No') effBathNote = 'Tour-confirmed: No true en-suite bath.';
+      else if (rec.confirmedEnSuite === 'Verify') effBathNote = 'Tour check: Still verify en-suite layout.';
+      const hasOverrides = Boolean(
+        (!isNaN(parsedRent) && parsedRent > 0) || rec.confirmedFees ||
+        rec.confirmedEnSuite || rec.confirmedWd || rec.confirmedParking || rec.confirmedKitchen
+      );
+      return { ...item, effRent, effWd, effParking, effKitchen, effBathNote, hasOverrides };
+    }
+
+    function computeLearnedProfile() {
+      const records = state.feedback.records;
+      const likeCounts = {};
+      const dislikeCounts = {};
+      const cityLikes = {};
+      const cityDislikes = {};
+      const positiveRents = [];
+      const positivePpsf = [];
+      let totalTracked = 0;
+      let positiveCount = 0;
+      let visitedCount = 0;
+      let skippedCount = 0;
+      let lovedCount = 0;
+
+      Object.entries(records).forEach(([id, rec]) => {
+        if (!rec || !rec.status) return;
+        const rawItem = LISTINGS.find(l => l.id === id);
+        if (!rawItem) return;
+        const eff = getEffectiveItem(rawItem);
+        totalTracked++;
+
+        const isPositive = rec.status === 'saved' || rec.status === 'tour' || (rec.status === 'visited' && rec.verdict !== 'Pass');
+        const isNegative = rec.status === 'skipped' || (rec.status === 'visited' && rec.verdict === 'Pass');
+
+        if (rec.status === 'visited') visitedCount++;
+        if (rec.status === 'skipped') skippedCount++;
+        if (rec.verdict === 'Loved it') lovedCount++;
+
+        const weight = rec.verdict === 'Loved it' ? 2 : 1;
+
+        if (isPositive) {
+          positiveCount++;
+          positiveRents.push(eff.effRent);
+          if (eff.sqft > 0) positivePpsf.push(eff.effRent / eff.sqft);
+          cityLikes[eff.area] = (cityLikes[eff.area] || 0) + weight;
+        }
+        if (isNegative) {
+          cityDislikes[eff.area] = (cityDislikes[eff.area] || 0) + 1;
+        }
+
+        (rec.likeTags || []).forEach(t => { likeCounts[t] = (likeCounts[t] || 0) + weight; });
+        (rec.dislikeTags || []).forEach(t => { dislikeCounts[t] = (dislikeCounts[t] || 0) + 1; });
+      });
+
+      const topLikes = Object.entries(likeCounts).sort((a, b) => b[1] - a[1]);
+      const topDislikes = Object.entries(dislikeCounts).sort((a, b) => b[1] - a[1]);
+      const topCities = Object.entries(cityLikes).sort((a, b) => b[1] - a[1]);
+      const avgRent = positiveRents.length ? Math.round(positiveRents.reduce((s, v) => s + v, 0) / positiveRents.length) : null;
+      const minRent = positiveRents.length ? Math.min(...positiveRents) : null;
+      const maxRent = positiveRents.length ? Math.max(...positiveRents) : null;
+      const avgPpsf = positivePpsf.length ? positivePpsf.reduce((s, v) => s + v, 0) / positivePpsf.length : null;
+
+      return {
+        likeCounts, dislikeCounts, cityLikes, cityDislikes,
+        topLikes, topDislikes, topCities,
+        avgRent, minRent, maxRent, avgPpsf,
+        totalTracked, positiveCount, visitedCount, skippedCount, lovedCount,
+        hasFeedback: topLikes.length > 0 || topDislikes.length > 0 || positiveCount > 0 || skippedCount > 0
+      };
+    }
+
+    function matchesFeatureTag(eff, tag) {
+      const hay = `${eff.name} ${eff.highlights} ${eff.effBathNote} ${eff.wdDetail} ${eff.parkingDetail} ${eff.kitchenDetail}`.toLowerCase();
+      switch (tag) {
+        case 'En-suite bath': return hay.includes('confirmed en-suite') || hay.includes('tour-confirmed: en-suite') || hay.includes('private master');
+        case 'Spacious sq ft': return eff.sqft >= 1200;
+        case 'Attached/covered parking': return eff.effParking === 'Confirmed';
+        case 'Modern kitchen': return eff.effKitchen === 'Confirmed';
+        case 'Short commute': return eff.driveMin <= 12;
+        case 'Quiet/layout': return hay.includes('private entry') || hay.includes('split floorplan') || hay.includes('wooded') || hay.includes('lake');
+        case 'Great price/promo': return eff.effRent <= 1725 || hay.includes('promo') || hay.includes('credit') || hay.includes('incl.') || hay.includes('free carport');
+        case 'Location/area': return ['Novi', 'Northville', 'Royal Oak Border', 'Beverly Hills Border', 'Bingham Farms Border'].includes(eff.area);
+        case 'Balcony/light': return hay.includes('balcony') || hay.includes('patio') || hay.includes('view') || hay.includes('bright');
+        case 'Small/dated kitchen': return eff.effKitchen !== 'Confirmed';
+        case 'No true en-suite': return !hay.includes('confirmed en-suite') && !hay.includes('tour-confirmed: en-suite') && !hay.includes('private master');
+        case 'Tight/uncovered parking': return eff.effParking !== 'Confirmed';
+        case 'Weak AC/heat': return eff.effKitchen === 'No' || eff.effKitchen === 'Verify';
+        case 'Longer feel commute': return eff.driveMin >= 17;
+        case 'Hidden fees': return eff.rentNote.toLowerCase().includes('fees may apply');
+        case 'Dated building': return eff.effKitchen === 'Verify' && eff.type === 'Apartment';
+        case 'Road/neighbor noise': return eff.driveRoute.includes('I-696') || eff.driveRoute.includes('Telegraph') || eff.driveRoute.includes('Southfield Rd');
+        default: return false;
+      }
+    }
+
+    function calcScore(rawItem, profile) {
+      const eff = getEffectiveItem(rawItem);
+      const map = { 'Confirmed': 1, 'Verify': 0.5, 'No': 0 };
+      const raw = (map[eff.effWd] || 0) + (map[eff.effParking] || 0) + (map[eff.effKitchen] || 0);
+      const confirmedCount = [eff.effWd, eff.effParking, eff.effKitchen].filter(v => v === 'Confirmed').length;
+
+      // Clean 0-100 base score
+      let base = Math.round((raw / 3) * 76);
+      if (eff.baths >= 2) base += 8;
+      if (eff.driveMin <= 12) base += 8;
+      else if (eff.driveMin <= 17) base += 5;
+      else base += 2;
+      if (eff.effRent >= 1500 && eff.effRent <= 2000) base += 8;
+      else if (eff.effRent < 1500) base += 6;
+
+      let delta = 0;
+      const boostReasons = [];
+      const warnReasons = [];
+      const rec = getRec(rawItem.id);
+
+      if (state.adaptive && profile && profile.hasFeedback) {
+        // 1. Boost from liked tags
+        profile.topLikes.slice(0, 6).forEach(([tag, count]) => {
+          if (matchesFeatureTag(eff, tag)) {
+            const pts = Math.min(6, 2 + count);
+            delta += pts;
+            boostReasons.push(tag);
+          }
+        });
+
+        // 2. City affinity
+        const cLike = profile.cityLikes[eff.area] || 0;
+        const cDislike = profile.cityDislikes[eff.area] || 0;
+        if (cLike > 0 && !(rec && rec.status === 'skipped')) {
+          delta += Math.min(6, cLike * 2);
+          boostReasons.push(`${eff.area} area`);
+        }
+        if (cDislike >= 2) {
+          delta -= 4;
+          warnReasons.push(`past passes in ${eff.area}`);
+        }
+
+        // 3. Budget sweet spot & $/sqft
+        if (profile.avgRent !== null && Math.abs(eff.effRent - profile.avgRent) <= 150) {
+          delta += 4;
+          boostReasons.push('near your budget sweet spot');
+        }
+        if (profile.avgPpsf !== null && eff.sqft > 0 && (eff.effRent / eff.sqft) <= profile.avgPpsf * 0.95) {
+          delta += 3;
+          boostReasons.push('strong $/sq ft');
+        }
+
+        // 4. Penalize matches to past dislikes/dealbreakers
+        profile.topDislikes.forEach(([tag, count]) => {
+          if (matchesFeatureTag(eff, tag)) {
+            const pen = Math.min(10, 4 + (count - 1) * 3);
+            delta -= pen;
+            warnReasons.push(tag);
+          }
+        });
+
+        // 5. Explicit visit verdict override nudge
+        if (rec && rec.status === 'visited') {
+          if (rec.verdict === 'Loved it') { delta += 10; boostReasons.unshift('you loved it on tour'); }
+          if (rec.verdict === 'Pass') { delta -= 22; warnReasons.unshift('marked Pass after tour'); }
+        }
+        if (rec && rec.status === 'skipped') {
+          delta -= 25;
+        }
+      }
+
+      const finalScore = Math.max(0, Math.min(100, base + delta));
+      return { raw, confirmedCount, base, delta, finalScore, boostReasons, warnReasons, eff };
+    }
+
+    const state = {
+      activeTab: 'explore',
+      search: '',
+      chip: 'All',
+      type: 'all',
+      minBaths: 2,
+      minRent: 1500,
+      maxRent: 2000,
+      maxCommute: 25,
+      reqWd: false,
+      reqParking: false,
+      reqKitchen: false,
+      reqShortlist: false,
+      showSkipped: false,
+      adaptive: loadAdaptivePref(),
+      sort: 'score',
+      view: 'cards',
+      feedback: loadFeedbackStore(),
+      compare: [],
+      // modal transient state
+      likeModalId: null,
+      likeDraftTags: new Set(),
+      visitModalId: null,
+      visitDraftLikes: new Set(),
+      visitDraftDislikes: new Set(),
+      visitDraftVerdict: '',
+      visitDraftRating: 0
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function commuteBadgeHtml(item) {
+      const cls = item.driveMin <= 10
+        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        : item.driveMin <= 18
+          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+          : 'bg-sky-50 text-sky-700 border-sky-200';
+      return `<a href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cls} hover:opacity-80 transition"
+                 title="Open Google Maps directions from ${escapeHtml(item.address)} to ${COMMUTE_ANCHOR}">
+        <span>🚗 ${item.driveMin} min</span>
+        <span class="opacity-65 hidden sm:inline">(${escapeHtml(item.driveDist)})</span>
+      </a>`;
+    }
+
+    function badgeHtml(status, label) {
+      const styles = {
+        Confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        Verify: 'bg-amber-50 text-amber-700 border-amber-200',
+        No: 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+      const icons = { Confirmed: '✓', Verify: '?', No: '✕' };
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${styles[status] || styles.Verify}">
+        <span>${icons[status] || '?'}</span>${escapeHtml(label)}: ${escapeHtml(status)}
+      </span>`;
+    }
+
+    function budgetFlagHtml(rent) {
+      if (rent < 1500) return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Under $1.5k</span>`;
+      if (rent > 2000) return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Over $2k</span>`;
+      return '';
+    }
+
+    function feedbackDeltaBadgeHtml(sc) {
+      if (!state.adaptive || sc.delta === 0) return '';
+      if (sc.delta >= 4) {
+        const tip = `Boosted by your feedback (+${sc.delta}): ${[...new Set(sc.boostReasons)].slice(0, 4).join(', ')}`;
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-help" title="${escapeHtml(tip)}">
+          ✨ +${sc.delta} Boosted
+        </span>`;
+      }
+      if (sc.delta <= -4 && sc.warnReasons.length > 0) {
+        const tip = `Heads up (${sc.delta}): matches past dislike — ${[...new Set(sc.warnReasons)].slice(0, 3).join(', ')}`;
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 cursor-help" title="${escapeHtml(tip)}">
+          ⚠ Heads up
+        </span>`;
+      }
+      return '';
+    }
+
+    function renderChips() {
+      $('city-chips').innerHTML = CITY_CHIPS.map(chip => {
+        const count = chip === 'All' ? LISTINGS.length : LISTINGS.filter(l => l.area === chip).length;
+        const active = state.chip === chip;
+        return `<button type="button" data-chip="${escapeHtml(chip)}"
+          class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'
+          }">${escapeHtml(chip)} <span class="${active ? 'text-indigo-200' : 'text-slate-400'} font-normal ml-0.5">${count}</span></button>`;
+      }).join('');
+    }
+
+    function getFiltered(profile) {
+      const q = state.search.trim().toLowerCase();
+      return LISTINGS.filter(raw => {
+        const eff = getEffectiveItem(raw);
+        const rec = getRec(raw.id);
+        if (!state.showSkipped && rec && rec.status === 'skipped') return false;
+        if (eff.effRent < state.minRent || eff.effRent > state.maxRent) return false;
+        if (state.maxCommute < 30 && eff.driveMin > state.maxCommute) return false;
+        if (state.chip !== 'All' && eff.area !== state.chip) return false;
+        if (state.type !== 'all' && eff.type !== state.type) return false;
+        if (eff.baths < state.minBaths) return false;
+        if (state.reqWd && eff.effWd !== 'Confirmed') return false;
+        if (state.reqParking && eff.effParking !== 'Confirmed') return false;
+        if (state.reqKitchen && eff.effKitchen !== 'Confirmed') return false;
+        if (state.reqShortlist && !(rec && (rec.status === 'saved' || rec.status === 'tour'))) return false;
+        if (q) {
+          const noteText = rec ? `${rec.likeNote} ${rec.tourNotes} ${(rec.likeTags || []).join(' ')} ${(rec.dislikeTags || []).join(' ')}` : '';
+          const hay = `${eff.name} ${eff.address} ${eff.city} ${eff.area} ${eff.type} ${eff.source} ${eff.effBathNote} ${eff.highlights} ${eff.driveRoute} ${noteText}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const ea = getEffectiveItem(a), eb = getEffectiveItem(b);
+        if (state.sort === 'commute-asc') return ea.driveMin - eb.driveMin || ea.effRent - eb.effRent;
+        if (state.sort === 'price-asc') return ea.effRent - eb.effRent;
+        if (state.sort === 'price-desc') return eb.effRent - ea.effRent;
+        if (state.sort === 'sqft-desc') return eb.sqft - ea.sqft;
+        const sa = calcScore(a, profile);
+        const sb = calcScore(b, profile);
+        if (sb.finalScore !== sa.finalScore) return sb.finalScore - sa.finalScore;
+        if (sb.confirmedCount !== sa.confirmedCount) return sb.confirmedCount - sa.confirmedCount;
+        return ea.driveMin - eb.driveMin;
+      });
+    }
+
+    function updateKPIs(items, profile) {
+      $('kpi-count').textContent = items.length;
+      $('kpi-total-sub').textContent = `of ${LISTINGS.length} tracked`;
+      $('tab-explore-badge').textContent = items.length;
+      $('tab-choices-badge').textContent = profile.totalTracked;
+      $('tab-learned-dot').classList.toggle('hidden', !profile.hasFeedback);
+
+      const savedOrTour = LISTINGS.filter(l => {
+        const r = getRec(l.id);
+        return r && (r.status === 'saved' || r.status === 'tour');
+      }).length;
+      $('shortlist-count').textContent = savedOrTour;
+      $('skipped-count').textContent = profile.skippedCount;
+
+      if (items.length === 0) {
+        $('kpi-avg').textContent = '—';
+        $('kpi-perfect').textContent = '0';
+        $('kpi-commute').textContent = '—';
+        $('kpi-spread-sub').textContent = 'to Denso Dr';
+        return;
+      }
+      const rents = items.map(i => getEffectiveItem(i).effRent);
+      const avg = Math.round(rents.reduce((s, v) => s + v, 0) / rents.length);
+      const perfect = items.filter(i => calcScore(i, profile).confirmedCount === 3).length;
+      const avgMin = Math.round(items.reduce((s, i) => s + i.driveMin, 0) / items.length);
+      $('kpi-avg').textContent = '$' + avg.toLocaleString();
+      $('kpi-perfect').textContent = perfect;
+      $('kpi-commute').textContent = `${avgMin} min`;
+      $('kpi-spread-sub').textContent = `${Math.min(...items.map(i => i.driveMin))}–${Math.max(...items.map(i => i.driveMin))} min range`;
+    }
+
+    function statusActionBarHtml(id, rec) {
+      const st = rec ? rec.status : null;
+      const btnCls = (active, activeColor) =>
+        `inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${
+          active ? activeColor : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }`;
+      return `
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-action="status-saved" data-id="${escapeHtml(id)}"
+                class="${btnCls(st === 'saved', 'bg-amber-50 text-amber-700 border-amber-300')}">
+          <span>${st === 'saved' ? '★' : '☆'}</span> Save
+        </button>
+        <button type="button" data-action="status-tour" data-id="${escapeHtml(id)}"
+                class="${btnCls(st === 'tour', 'bg-indigo-50 text-indigo-700 border-indigo-300')}">
+          <span>${st === 'tour' ? '✓' : '+'}</span> Want to Tour
+        </button>
+        <button type="button" data-action="open-visit" data-id="${escapeHtml(id)}"
+                class="${btnCls(st === 'visited', 'bg-emerald-50 text-emerald-700 border-emerald-300')}">
+          <span>${st === 'visited' ? '✓ Visited' : 'Log Visit'}</span>
+        </button>
+        <button type="button" data-action="status-skip" data-id="${escapeHtml(id)}"
+                class="${btnCls(st === 'skipped', 'bg-rose-50 text-rose-700 border-rose-300')}"
+                title="${st === 'skipped' ? 'Undo skip' : 'Hide from Explore'}">
+          ${st === 'skipped' ? 'Undo Skip' : 'Skip'}
+        </button>
+      </div>`;
+    }
+
+    function renderCards(items, profile) {
+      const html = items.map(raw => {
+        const sc = calcScore(raw, profile);
+        const item = sc.eff;
+        const rec = getRec(raw.id);
+        const isCmp = state.compare.includes(raw.id);
+        const isSkipped = rec && rec.status === 'skipped';
+        const scoreColor = sc.finalScore >= 85 ? 'bg-emerald-600 text-white' : sc.finalScore >= 68 ? 'bg-indigo-600 text-white' : 'bg-slate-600 text-white';
+
+        const verdictPill = rec && rec.status === 'visited' && rec.verdict
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+              rec.verdict === 'Loved it' ? 'bg-emerald-600 text-white border-emerald-600' :
+              rec.verdict === 'Maybe' ? 'bg-amber-500 text-white border-amber-500' :
+              'bg-rose-600 text-white border-rose-600'
+            }">${escapeHtml(rec.verdict)}${rec.rating ? ` · ${rec.rating}★` : ''}</span>`
+          : '';
+
+        return `
+        <article class="bg-white rounded-2xl border ${isCmp ? 'border-indigo-500 ring-2 ring-indigo-100' : isSkipped ? 'border-slate-200 opacity-65' : 'border-slate-200'} p-4 sm:p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${item.type === 'Condo' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${escapeHtml(item.type)}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-50 text-slate-600 border border-slate-200">${escapeHtml(item.area)}</span>
+                  ${commuteBadgeHtml(item)}
+                  ${budgetFlagHtml(item.effRent)}
+                  ${verdictPill}
+                  ${item.isNew ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-600 text-white">NEW</span>` : ''}
+                  ${item.isCustom ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200">Local</span>` : ''}
+                  ${item.hasOverrides ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Tour-verified</span>` : ''}
+                </div>
+                <h2 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(item.name)}</h2>
+                <p class="text-xs text-slate-500 truncate" title="${escapeHtml(item.address)}">${escapeHtml(item.address)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold ${scoreColor}" title="Base ${sc.base} + Feedback ${sc.delta >= 0 ? '+' : ''}${sc.delta}">${sc.finalScore}%</span>
+                <div class="text-[10px] font-semibold text-slate-500 mt-0.5">${sc.confirmedCount}/3 Must</div>
+              </div>
+            </div>
+
+            <!-- Adaptive Feedback Badge -->
+            ${feedbackDeltaBadgeHtml(sc) ? `<div>${feedbackDeltaBadgeHtml(sc)}</div>` : ''}
+
+            <!-- Price & Specs -->
+            <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div>
+                <div class="flex items-baseline gap-1">
+                  <span class="text-xl font-extrabold text-slate-900">$${item.effRent.toLocaleString()}</span>
+                  <span class="text-xs text-slate-500">/mo</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-tight">${rec && rec.confirmedFees ? escapeHtml(rec.confirmedFees) : escapeHtml(item.rentNote)}</p>
+              </div>
+              <div class="text-right shrink-0 text-[11px] font-medium text-slate-600">
+                <p>${item.beds} BD · ${item.baths} BA</p>
+                <p>${item.sqft.toLocaleString()} sf ($${(item.effRent / item.sqft).toFixed(2)}/sf)</p>
+              </div>
+            </div>
+
+            <!-- Must-Have Badges -->
+            <div class="flex flex-wrap gap-1.5">
+              ${badgeHtml(item.effWd, 'W/D')}
+              ${badgeHtml(item.effParking, 'Parking')}
+              ${badgeHtml(item.effKitchen, 'AC/Kitchen')}
+            </div>
+
+            <!-- Bath Note & Commute Detail -->
+            <div class="text-xs text-slate-600 bg-slate-50/70 rounded-lg p-2.5 border border-slate-100 leading-relaxed space-y-1">
+              <p><span class="font-semibold text-slate-800">Bathrooms:</span> ${escapeHtml(item.effBathNote)}</p>
+              <p><span class="font-semibold text-slate-800">Commute:</span> ${escapeHtml(item.driveRange)} typical (${item.driveMin} min off-peak · ${escapeHtml(item.driveDist)} via ${escapeHtml(item.driveRoute)})</p>
+            </div>
+
+            ${rec && ((rec.likeTags && rec.likeTags.length) || rec.likeNote || rec.tourNotes) ? `
+            <div class="text-[11px] bg-indigo-50/60 border border-indigo-100 rounded-lg p-2 space-y-1">
+              ${rec.likeTags && rec.likeTags.length ? `<div class="flex flex-wrap gap-1">${rec.likeTags.slice(0, 4).map(t => `<span class="px-1.5 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200 font-medium">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+              ${rec.likeNote ? `<p class="text-slate-700"><strong>Note:</strong> ${escapeHtml(rec.likeNote)}</p>` : ''}
+              ${rec.tourNotes ? `<p class="text-emerald-800"><strong>Tour:</strong> ${escapeHtml(rec.tourNotes)}</p>` : ''}
+            </div>` : `
+            <div class="text-xs text-slate-500 space-y-0.5">
+              <p><span class="font-medium text-slate-700">Availability:</span> ${escapeHtml(item.availability)}</p>
+              <p><span class="font-medium text-slate-700">Highlights:</span> ${escapeHtml(item.highlights)}</p>
+            </div>`}
+          </div>
+
+          <!-- Status Tracking Strip -->
+          <div class="pt-2.5 border-t border-slate-100 space-y-2.5">
+            ${statusActionBarHtml(raw.id, rec)}
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                  <input type="checkbox" data-action="compare" data-id="${escapeHtml(raw.id)}" ${isCmp ? 'checked' : ''}
+                         class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                  <span>Compare</span>
+                </label>
+                <a href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="text-[11px] font-semibold text-slate-600 hover:text-indigo-600 transition">Directions ↗</a>
+              </div>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+                View Listing ↗
+              </a>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      return `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${html}</div>`;
+    }
+
+    function renderTable(items, profile) {
+      const rows = items.map(raw => {
+        const sc = calcScore(raw, profile);
+        const item = sc.eff;
+        const rec = getRec(raw.id);
+        const st = rec ? rec.status : null;
+        const isCmp = state.compare.includes(raw.id);
+        const pill = s => {
+          const c = s === 'Confirmed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : s === 'Verify' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200';
+          return `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold border ${c}">${escapeHtml(s)}</span>`;
+        };
+        return `
+        <tr class="border-b border-slate-100 hover:bg-slate-50/80 transition ${isCmp ? 'bg-indigo-50/40' : st === 'skipped' ? 'opacity-60' : ''}">
+          <td class="py-3 px-3 align-top">
+            <div class="font-semibold text-slate-900 text-xs sm:text-sm">${escapeHtml(item.name)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(item.area)} · ${escapeHtml(item.type)} ${st ? `<span class="ml-1 px-1.5 py-0.5 rounded border text-[10px] font-semibold ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>` : ''}</div>
+            <div class="mt-1">${feedbackDeltaBadgeHtml(sc)}</div>
+          </td>
+          <td class="py-3 px-3 align-top whitespace-nowrap">
+            ${commuteBadgeHtml(item)}
+            <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(item.driveRange)} rush</div>
+          </td>
+          <td class="py-3 px-3 align-top whitespace-nowrap">
+            <div class="font-bold text-slate-900 text-sm">$${item.effRent.toLocaleString()}</div>
+            <div class="mt-0.5">${budgetFlagHtml(item.effRent)}</div>
+          </td>
+          <td class="py-3 px-3 align-top whitespace-nowrap text-xs text-slate-700">${item.beds}/${item.baths}<br/><span class="text-slate-400">${item.sqft.toLocaleString()} sf</span></td>
+          <td class="py-3 px-2 align-top text-center">${pill(item.effWd)}</td>
+          <td class="py-3 px-2 align-top text-center">${pill(item.effParking)}</td>
+          <td class="py-3 px-2 align-top text-center">${pill(item.effKitchen)}</td>
+          <td class="py-3 px-2 align-top text-center whitespace-nowrap">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold ${sc.finalScore >= 85 ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white'}">${sc.finalScore}%</span>
+            <div class="text-[10px] text-slate-400 mt-0.5">${sc.confirmedCount}/3</div>
+          </td>
+          <td class="py-3 px-3 align-top text-right whitespace-nowrap space-y-1">
+            <div class="flex items-center justify-end gap-1.5">
+              <button type="button" data-action="status-saved" data-id="${escapeHtml(raw.id)}" class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${st === 'saved' ? 'bg-amber-50 text-amber-700 border-amber-300' : 'bg-white text-slate-500 border-slate-200'}" title="Save">★</button>
+              <button type="button" data-action="open-visit" data-id="${escapeHtml(raw.id)}" class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${st === 'visited' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-white text-slate-600 border-slate-200'}">Visit</button>
+              <input type="checkbox" data-action="compare" data-id="${escapeHtml(raw.id)}" ${isCmp ? 'checked' : ''} class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600" title="Compare" />
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:underline">View ↗</a>
+            </div>
+            <a href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-slate-400 hover:text-indigo-600 block">Directions ↗</a>
+          </td>
+        </tr>`;
+      }).join('');
+
+      return `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[920px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
+              <th class="py-2.5 px-3">Property &amp; Status</th>
+              <th class="py-2.5 px-3">Commute</th>
+              <th class="py-2.5 px-3">Rent</th>
+              <th class="py-2.5 px-3">BD/BA</th>
+              <th class="py-2.5 px-2 text-center">W/D</th>
+              <th class="py-2.5 px-2 text-center">Parking</th>
+              <th class="py-2.5 px-2 text-center">AC/Kitchen</th>
+              <th class="py-2.5 px-2 text-center">Match</th>
+              <th class="py-2.5 px-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function renderChoicesTab(profile) {
+      const panel = $('tab-choices-panel');
+      const groups = [
+        { key: 'visited', title: 'Visited & Reviewed', desc: 'Tour ratings, confirmed rent/fees, and post-visit notes.', empty: 'No tours logged yet. Click "Log Visit" on any listing after touring.' },
+        { key: 'tour', title: 'Want to Tour', desc: 'Your active tour queue.', empty: 'No listings marked Want to Tour yet.' },
+        { key: 'saved', title: 'Saved / Shortlist', desc: 'Bookmarked options you liked seeing.', empty: 'No saved listings yet. Star/Save any listing to start tracking.' },
+        { key: 'skipped', title: 'Skipped / Passed', desc: 'Hidden from Explore by default. Restore anytime.', empty: 'No skipped listings.' }
+      ];
+
+      if (profile.totalTracked === 0) {
+        panel.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-xs">
+            <h2 class="text-base font-bold text-slate-900">Your Choices &amp; Visits tracker is empty</h2>
+            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Save listings, mark Want to Tour, log a Post-Visit Review, or Skip options on the Explore tab — everything saves automatically in your browser and adapts your match scores.</p>
+            <button type="button" data-goto-tab="explore" class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Browse Listings</button>
+          </div>`;
+        return;
+      }
+
+      panel.innerHTML = groups.map(g => {
+        const items = LISTINGS.filter(l => {
+          const r = getRec(l.id);
+          return r && r.status === g.key;
+        });
+        if (items.length === 0 && g.key === 'skipped') return '';
+        const body = items.length === 0
+          ? `<p class="text-xs text-slate-400 italic py-3">${g.empty}</p>`
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${items.map(raw => {
+              const eff = getEffectiveItem(raw);
+              const rec = getRec(raw.id);
+              const likes = rec.likeTags || [];
+              const dislikes = rec.dislikeTags || [];
+              return `
+              <div class="bg-slate-50/70 rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">${escapeHtml(eff.name)}</h3>
+                      <p class="text-[11px] text-slate-500">${escapeHtml(eff.area)} · $${eff.effRent.toLocaleString()}/mo · ${eff.driveMin} min to Denso</p>
+                    </div>
+                    ${rec.verdict ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${rec.verdict === 'Loved it' ? 'bg-emerald-600' : rec.verdict === 'Maybe' ? 'bg-amber-500' : 'bg-rose-600'}">${escapeHtml(rec.verdict)}${rec.rating ? ` · ${rec.rating}★` : ''}</span>` : ''}
+                  </div>
+                  ${likes.length ? `<div class="flex flex-wrap gap-1">${likes.map(t => `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">+ ${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+                  ${dislikes.length ? `<div class="flex flex-wrap gap-1">${dislikes.map(t => `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold">− ${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+                  ${rec.likeNote ? `<p class="text-xs text-slate-700"><strong>Why I liked it:</strong> ${escapeHtml(rec.likeNote)}</p>` : ''}
+                  ${rec.tourNotes ? `<p class="text-xs text-slate-700"><strong>Tour notes${rec.visitDate ? ` (${escapeHtml(rec.visitDate)})` : ''}:</strong> ${escapeHtml(rec.tourNotes)}</p>` : ''}
+                  ${rec.confirmedFees || rec.confirmedEnSuite ? `<p class="text-[11px] text-emerald-800 bg-emerald-50/80 border border-emerald-100 rounded px-2 py-1"><strong>Confirmed:</strong> ${rec.confirmedEnSuite ? `En-suite: ${escapeHtml(rec.confirmedEnSuite)}` : ''}${rec.confirmedEnSuite && rec.confirmedFees ? ' · ' : ''}${rec.confirmedFees ? escapeHtml(rec.confirmedFees) : ''}</p>` : ''}
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-action="edit-like" data-id="${escapeHtml(raw.id)}" class="px-2 py-1 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Edit Why</button>
+                    <button type="button" data-action="open-visit" data-id="${escapeHtml(raw.id)}" class="px-2 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100">${g.key === 'visited' ? 'Edit Review' : 'Log Visit'}</button>
+                    <button type="button" data-action="clear-status" data-id="${escapeHtml(raw.id)}" class="px-2 py-1 rounded-md text-[11px] font-semibold text-rose-600 hover:bg-rose-50">${g.key === 'skipped' ? 'Restore' : 'Remove'}</button>
+                  </div>
+                  <a href="${escapeHtml(eff.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-indigo-600 hover:underline">Listing ↗</a>
+                </div>
+              </div>`;
+            }).join('')}</div>`;
+        return `
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">${g.title} <span class="text-sm font-semibold text-slate-400 ml-1">(${items.length})</span></h2>
+              <p class="text-xs text-slate-500">${g.desc}</p>
+            </div>
+          </div>
+          ${body}
+        </section>`;
+      }).join('');
+    }
+
+    function buildAISearchBrief(profile) {
+      const lines = [
+        '=== RENTAL SEARCH BRIEF (Southfield / Metro West MI) ===',
+        `Commute anchor: ${COMMUTE_ANCHOR}`,
+        'Target: 2 BR / 2 BA (en-suite preferred), Apartment or Condo',
+        profile.avgRent !== null
+          ? `Learned budget sweet spot: ~$${profile.avgRent}/mo (range $${profile.minRent}–$${profile.maxRent}/mo across saved/tour/loved listings)`
+          : `Default budget target: $${state.minRent}–$${state.maxRent}/mo`,
+        profile.topCities.length
+          ? `Preferred cities/areas: ${profile.topCities.map(([c, n]) => `${c} (${n})`).join(', ')}`
+          : 'Preferred cities/areas: Southfield, Novi, Northville, Farmington Hills',
+        profile.topLikes.length
+          ? `Top liked features: ${profile.topLikes.slice(0, 8).map(([t, n]) => `${t} (${n}x)`).join(', ')}`
+          : 'Top liked features: In-unit W/D, Garage/covered parking, Central AC / updated kitchen',
+        profile.topDislikes.length
+          ? `Dealbreakers / dislikes to AVOID: ${profile.topDislikes.map(([t, n]) => `${t} (${n}x)`).join(', ')}`
+          : 'Dealbreakers / dislikes: None logged yet'
+      ];
+
+      const byStatus = st => LISTINGS.filter(l => {
+        const r = getRec(l.id);
+        return r && r.status === st;
+      });
+
+      const visited = byStatus('visited');
+      if (visited.length) {
+        lines.push('', 'VISITED PROPERTIES:');
+        visited.forEach(l => {
+          const r = getRec(l.id);
+          const eff = getEffectiveItem(l);
+          lines.push(`- ${l.name} (${l.area}, $${eff.effRent}/mo, ${l.driveMin}m): ${r.verdict || 'Visited'}${r.rating ? ` ${r.rating}/5` : ''}. Likes: ${(r.likeTags || []).join(', ') || '—'}. Dislikes: ${(r.dislikeTags || []).join(', ') || '—'}.${r.confirmedEnSuite ? ` En-suite: ${r.confirmedEnSuite}.` : ''}${r.tourNotes ? ` Notes: ${r.tourNotes}` : ''}`);
+        });
+      }
+
+      const active = [...byStatus('tour'), ...byStatus('saved')];
+      if (active.length) {
+        lines.push('', 'SAVED / WANT TO TOUR:');
+        active.forEach(l => {
+          const r = getRec(l.id);
+          lines.push(`- ${l.name} (${l.area}, $${l.rent}/mo, ${l.driveMin}m) [${r.status === 'tour' ? 'Want to Tour' : 'Saved'}]: ${(r.likeTags || []).join(', ') || '—'}${r.likeNote ? ` | Note: ${r.likeNote}` : ''}`);
+        });
+      }
+
+      const skipped = byStatus('skipped');
+      if (skipped.length) {
+        lines.push('', `SKIPPED (do not re-suggest): ${skipped.map(l => l.name).join(', ')}`);
+      }
+
+      lines.push('', 'Please use this brief to find the next batch of tailored, currently available 2BR/2BA apartments & condos within ~25 min of 24777 Denso Drive, Southfield, MI.');
+      return lines.join('\n');
+    }
+
+    function renderLearnedTab(profile) {
+      const panel = $('tab-learned-panel');
+      const brief = buildAISearchBrief(profile);
+
+      const barList = (entries, colorCls, emptyMsg) => {
+        if (!entries.length) return `<p class="text-xs text-slate-400 italic">${emptyMsg}</p>`;
+        const max = entries[0][1];
+        return `<div class="space-y-2">${entries.slice(0, 7).map(([label, count]) => `
+          <div>
+            <div class="flex justify-between text-xs mb-0.5">
+              <span class="font-medium text-slate-800">${escapeHtml(label)}</span>
+              <span class="font-semibold text-slate-500">${count}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full ${colorCls}" style="width: ${Math.max(12, Math.round((count / max) * 100))}%"></div>
+            </div>
+          </div>`).join('')}</div>`;
+      };
+
+      panel.innerHTML = `
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Tracked Properties</p>
+          <p class="text-2xl font-bold text-slate-900 mt-1">${profile.totalTracked}</p>
+          <p class="text-[11px] text-slate-400">${profile.visitedCount} visited · ${profile.skippedCount} skipped</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Budget Sweet Spot</p>
+          <p class="text-2xl font-bold text-indigo-600 mt-1">${profile.avgRent ? '$' + profile.avgRent.toLocaleString() : '—'}</p>
+          <p class="text-[11px] text-slate-400">${profile.minRent ? `$${profile.minRent.toLocaleString()}–$${profile.maxRent.toLocaleString()} range` : 'Save listings to learn'}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Top Area</p>
+          <p class="text-lg font-bold text-slate-900 mt-1 truncate">${profile.topCities.length ? escapeHtml(profile.topCities[0][0]) : '—'}</p>
+          <p class="text-[11px] text-slate-400">${profile.topCities.length > 1 ? `Next: ${escapeHtml(profile.topCities[1][0])}` : 'Based on likes &amp; visits'}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Avg Liked $/Sq Ft</p>
+          <p class="text-2xl font-bold text-emerald-600 mt-1">${profile.avgPpsf ? '$' + profile.avgPpsf.toFixed(2) : '—'}</p>
+          <p class="text-[11px] text-slate-400">Adaptive scoring ${state.adaptive ? 'ON' : 'OFF'}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <h2 class="text-sm font-bold text-emerald-700 uppercase tracking-wide">Top Liked Features</h2>
+          ${barList(profile.topLikes, 'bg-emerald-500', 'Save a listing or log a tour to learn what stands out to you.')}
+        </section>
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <h2 class="text-sm font-bold text-rose-700 uppercase tracking-wide">Dealbreakers / Dislikes</h2>
+          ${barList(profile.topDislikes, 'bg-rose-500', 'Log dislikes on your post-visit tour reviews to flag similar properties.')}
+        </section>
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <h2 class="text-sm font-bold text-indigo-700 uppercase tracking-wide">Preferred Cities / Areas</h2>
+          ${barList(profile.topCities, 'bg-indigo-500', 'Your highest-signal suburbs will rank here automatically.')}
+        </section>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Copy Search Brief for AI</h2>
+            <p class="text-xs text-slate-500">Paste this structured summary back to Gemini to find your next batch of tailored rentals.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="copy-brief-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              Copy Search Brief for AI
+            </button>
+          </div>
+        </div>
+        <textarea id="ai-brief-textarea" readonly rows="10" class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none">${escapeHtml(brief)}</textarea>
+      </section>`;
+    }
+
+    function openLikeModal(id) {
+      const raw = LISTINGS.find(l => l.id === id);
+      if (!raw) return;
+      const rec = ensureRec(id);
+      state.likeModalId = id;
+      state.likeDraftTags = new Set(rec.likeTags || []);
+      $('like-modal-sub').textContent = `${raw.name} · ${raw.area} · $${raw.rent.toLocaleString()}/mo`;
+      $('like-note-input').value = rec.likeNote || '';
+      renderLikeTagPills();
+      $('like-modal').classList.remove('hidden');
+    }
+
+    function renderLikeTagPills() {
+      $('like-tags-container').innerHTML = QUICK_LIKE_TAGS.map(tag => `
+        <button type="button" data-like-tag="${escapeHtml(tag)}" data-selected="${state.likeDraftTags.has(tag)}"
+                class="tag-pill px-2.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition">
+          ${escapeHtml(tag)}
+        </button>`).join('');
+    }
+
+    function openVisitModal(id) {
+      const raw = LISTINGS.find(l => l.id === id);
+      if (!raw) return;
+      const rec = ensureRec(id);
+      state.visitModalId = id;
+      state.visitDraftLikes = new Set(rec.likeTags || []);
+      state.visitDraftDislikes = new Set(rec.dislikeTags || []);
+      state.visitDraftVerdict = rec.verdict || '';
+      state.visitDraftRating = rec.rating || 0;
+
+      $('visit-modal-sub').textContent = `${raw.name} · ${raw.address}`;
+      $('visit-date-input').value = rec.visitDate || new Date().toISOString().slice(0, 10);
+      $('visit-confirmed-rent').value = rec.confirmedRent || '';
+      $('visit-confirmed-fees').value = rec.confirmedFees || '';
+      $('visit-confirmed-ensuite').value = rec.confirmedEnSuite || '';
+      $('visit-confirmed-wd').value = rec.confirmedWd || '';
+      $('visit-confirmed-parking').value = rec.confirmedParking || '';
+      $('visit-confirmed-kitchen').value = rec.confirmedKitchen || '';
+      $('visit-notes-input').value = rec.tourNotes || '';
+      renderVisitControls();
+      $('visit-modal').classList.remove('hidden');
+    }
+
+    function renderVisitControls() {
+      document.querySelectorAll('.verdict-btn').forEach(btn => {
+        btn.setAttribute('data-selected', String(btn.dataset.verdict === state.visitDraftVerdict));
+      });
+      $('visit-rating-stars').innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" data-star-val="${n}" class="text-xl leading-none transition ${n <= state.visitDraftRating ? 'text-amber-400' : 'text-slate-300 hover:text-amber-300'}" aria-label="${n} stars">★</button>`).join('');
+      $('visit-like-tags').innerHTML = TOUR_LIKE_TAGS.map(tag => `
+        <button type="button" data-vlike="${escapeHtml(tag)}" data-selected="${state.visitDraftLikes.has(tag)}"
+                class="tag-pill px-2.5 py-1 rounded-full text-[11px] font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition">
+          ${escapeHtml(tag)}
+        </button>`).join('');
+      $('visit-dislike-tags').innerHTML = TOUR_DISLIKE_TAGS.map(tag => `
+        <button type="button" data-vdislike="${escapeHtml(tag)}" data-selected="${state.visitDraftDislikes.has(tag)}"
+                class="tag-pill-dislike px-2.5 py-1 rounded-full text-[11px] font-semibold border border-slate-200 bg-white text-slate-700 hover:border-rose-300 transition">
+          ${escapeHtml(tag)}
+        </button>`).join('');
+    }
+
+    function renderCompareTray() {
+      const tray = $('compare-tray');
+      if (state.compare.length === 0) { tray.classList.add('hidden'); return; }
+      tray.classList.remove('hidden');
+      $('compare-count').textContent = state.compare.length;
+      $('compare-open-btn').disabled = state.compare.length < 2;
+      $('compare-chips').innerHTML = state.compare.map(id => {
+        const item = LISTINGS.find(l => l.id === id);
+        if (!item) return '';
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-600 text-xs">
+          <span>${escapeHtml(item.name)}</span>
+          <button type="button" data-action="remove-compare" data-id="${escapeHtml(id)}" class="text-slate-400 hover:text-white" aria-label="Remove">✕</button>
+        </span>`;
+      }).join('');
+    }
+
+    function openCompareModal() {
+      const profile = computeLearnedProfile();
+      const selected = state.compare.map(id => LISTINGS.find(l => l.id === id)).filter(Boolean);
+      if (selected.length < 2) return;
+      const fields = [
+        { label: 'Adaptive Score', fn: i => { const sc = calcScore(i, profile); return `<strong>${sc.finalScore}%</strong> (${sc.confirmedCount}/3 must-haves)`; } },
+        { label: 'Commute to Denso', fn: i => `<strong>${i.driveMin} min off-peak</strong> (${escapeHtml(i.driveRange)} typical)<div class="text-[11px] text-slate-500">${escapeHtml(i.driveDist)} via ${escapeHtml(i.driveRoute)}</div>` },
+        { label: 'Monthly Rent', fn: i => { const e = getEffectiveItem(i); return `<strong>$${e.effRent.toLocaleString()}/mo</strong><div class="text-[11px] text-slate-500">${escapeHtml(i.rentNote)}</div>`; } },
+        { label: 'Type & Area', fn: i => `${escapeHtml(i.type)} · ${escapeHtml(i.area)}` },
+        { label: 'Size & $/sf', fn: i => { const e = getEffectiveItem(i); return `${i.beds} BD / ${i.baths} BA · ${i.sqft.toLocaleString()} sq ft ($${(e.effRent / i.sqft).toFixed(2)}/sf)`; } },
+        { label: 'In-Unit W/D', fn: i => { const e = getEffectiveItem(i); return `${badgeHtml(e.effWd, 'W/D')}<div class="text-[11px] text-slate-500 mt-1">${escapeHtml(i.wdDetail)}</div>`; } },
+        { label: 'Garage / Covered', fn: i => { const e = getEffectiveItem(i); return `${badgeHtml(e.effParking, 'Parking')}<div class="text-[11px] text-slate-500 mt-1">${escapeHtml(i.parkingDetail)}</div>`; } },
+        { label: 'AC / Kitchen', fn: i => { const e = getEffectiveItem(i); return `${badgeHtml(e.effKitchen, 'AC/Kitchen')}<div class="text-[11px] text-slate-500 mt-1">${escapeHtml(i.kitchenDetail)}</div>`; } },
+        { label: 'Bathrooms', fn: i => escapeHtml(getEffectiveItem(i).effBathNote) },
+        { label: 'Links', fn: i => `<div class="flex flex-wrap gap-2">
+          <a href="${escapeHtml(i.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Listing ↗</a>
+          <a href="${escapeHtml(i.driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Directions ↗</a>
+        </div>` }
+      ];
+      const headerCols = selected.map(i => `<th class="py-3 px-4 text-left bg-slate-50 border-b border-slate-200 align-top">
+        <div class="text-sm font-bold text-slate-900">${escapeHtml(i.name)}</div>
+        <div class="text-[11px] text-slate-500 font-normal mt-0.5">${escapeHtml(i.address)}</div>
+      </th>`).join('');
+      const bodyRows = fields.map(f => `<tr class="border-b border-slate-100">
+        <td class="py-3 px-3 text-xs font-semibold text-slate-600 bg-slate-50/50 align-top whitespace-nowrap">${escapeHtml(f.label)}</td>
+        ${selected.map(i => `<td class="py-3 px-4 text-xs text-slate-700 align-top">${f.fn(i)}</td>`).join('')}
+      </tr>`).join('');
+      $('compare-modal-body').innerHTML = `<div class="overflow-x-auto"><table class="w-full border-collapse min-w-[540px]"><thead><tr><th class="py-3 px-3 bg-slate-50 border-b border-slate-200 w-36"></th>${headerCols}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
+      $('compare-modal').classList.remove('hidden');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportCSV() {
+      const profile = computeLearnedProfile();
+      const tracked = LISTINGS.filter(l => { const r = getRec(l.id); return r && r.status; });
+      const rows = tracked.length ? tracked : getFiltered(profile);
+      const label = tracked.length ? 'tracked_choices' : 'filtered';
+      if (rows.length === 0) { showToast('Nothing to export'); return; }
+      const headers = ['Name','Address','Area','Type','BaseRent','EffectiveRent','Beds','Baths','SqFt','OffPeakMin','Status','Verdict','Rating','LikeTags','DislikeTags','LikeNote','TourNotes','ConfirmedFees','ConfirmedEnSuite','InUnitWD','Parking','AC_Kitchen','URL','DirectionsURL'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.join(',')].concat(rows.map(raw => {
+        const eff = getEffectiveItem(raw);
+        const r = getRec(raw.id) || emptyRecord();
+        return [
+          raw.name, raw.address, raw.area, raw.type, raw.rent, eff.effRent, raw.beds, raw.baths, raw.sqft, raw.driveMin,
+          r.status || '', r.verdict || '', r.rating || '', (r.likeTags || []).join('; '), (r.dislikeTags || []).join('; '),
+          r.likeNote || '', r.tourNotes || '', r.confirmedFees || '', r.confirmedEnSuite || '',
+          eff.effWd, eff.effParking, eff.effKitchen, raw.url, raw.driveUrl
+        ].map(esc).join(',');
+      }));
+      downloadFile(`southfield_rentals_${label}_2026-12-20.csv`, lines.join('\n'), 'text/csv;charset=utf-8;');
+      showToast(`Exported ${rows.length} ${label.replace('_', ' ')} listing(s) to CSV`);
+    }
+
+    function exportJSON() {
+      const profile = computeLearnedProfile();
+      const payload = {
+        schemaVersion: 3,
+        exportedAt: new Date().toISOString(),
+        researched: '2026-12-20',
+        commuteAnchor: COMMUTE_ANCHOR,
+        adaptiveScoring: state.adaptive,
+        customListings: loadCustomListings(),
+        feedbackStore: state.feedback,
+        learnedSummary: {
+          topLikes: profile.topLikes,
+          topDislikes: profile.topDislikes,
+          topCities: profile.topCities,
+          budgetSweetSpot: profile.avgRent
+        },
+        listings: LISTINGS
+      };
+      downloadFile('southfield_rentals_backup_2026-12-20.json', JSON.stringify(payload, null, 2), 'application/json');
+      showToast('Exported full JSON backup (choices, reviews & listings)');
+    }
+
+    function importJSONFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const incoming = parsed.feedbackStore && parsed.feedbackStore.records ? parsed.feedbackStore : (parsed.records ? parsed : null);
+          if (!incoming || !incoming.records) {
+            showToast('Invalid backup file — missing feedback records.');
+            return;
+          }
+          state.feedback = incoming;
+          if (typeof parsed.adaptiveScoring === 'boolean') {
+            state.adaptive = parsed.adaptiveScoring;
+            $('adaptive-toggle').checked = state.adaptive;
+          }
+          if (Array.isArray(parsed.customListings)) {
+            saveCustomListings(parsed.customListings);
+            LISTINGS = mergeListings(baseFetchedListings);
+          }
+          saveFeedbackStore();
+          const count = Object.values(state.feedback.records).filter(r => r && r.status).length;
+          showToast(`Restored ${count} tracked listing(s) & tour reviews!`);
+          render();
+        } catch (err) {
+          showToast('Could not read JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      const profile = computeLearnedProfile();
+      renderChips();
+      const items = getFiltered(profile);
+      updateKPIs(items, profile);
+
+      // Tab visibility & styles
+      document.querySelectorAll('.app-tab').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `app-tab whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
+        }`;
+      });
+      $('tab-explore-badge').className = `px-1.5 py-0.5 rounded-full text-[10px] font-bold ${state.activeTab === 'explore' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}`;
+      $('tab-choices-badge').className = `px-1.5 py-0.5 rounded-full text-[10px] font-bold ${state.activeTab === 'choices' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}`;
+
+      $('tab-explore-panel').classList.toggle('hidden', state.activeTab !== 'explore');
+      $('tab-choices-panel').classList.toggle('hidden', state.activeTab !== 'choices');
+      $('tab-learned-panel').classList.toggle('hidden', state.activeTab !== 'learned');
+
+      if (state.activeTab === 'explore') {
+        $('rent-label').textContent = `$${state.minRent.toLocaleString()} – $${state.maxRent.toLocaleString()}`;
+        $('commute-label').textContent = state.maxCommute >= 30 ? '30+ min' : `${state.maxCommute} min`;
+        $('results-summary').textContent = `Showing ${items.length} of ${LISTINGS.length} listings (${state.minBaths === 2 ? '2+ BA' : '1.5+ BA'}, $${state.minRent.toLocaleString()}–$${state.maxRent.toLocaleString()}/mo, ≤ ${state.maxCommute >= 30 ? '30+' : state.maxCommute} min drive)`;
+        if (items.length === 0) {
+          $('listings-container').innerHTML = '';
+          $('empty-state').classList.remove('hidden');
+        } else {
+          $('empty-state').classList.add('hidden');
+          $('listings-container').innerHTML = state.view === 'cards' ? renderCards(items, profile) : renderTable(items, profile);
+        }
+        const activeCls = 'bg-white text-slate-900 shadow-xs';
+        const idleCls = 'text-slate-500 hover:text-slate-900';
+        $('view-cards-btn').className = `px-2.5 py-1 text-xs font-semibold rounded-md transition ${state.view === 'cards' ? activeCls : idleCls}`;
+        $('view-table-btn').className = `px-2.5 py-1 text-xs font-semibold rounded-md transition ${state.view === 'table' ? activeCls : idleCls}`;
+      } else if (state.activeTab === 'choices') {
+        renderChoicesTab(profile);
+      } else if (state.activeTab === 'learned') {
+        renderLearnedTab(profile);
+      }
+
+      renderCompareTray();
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.chip = 'All';
+      state.type = 'all';
+      state.minBaths = 2;
+      state.minRent = 1500;
+      state.maxRent = 2000;
+      state.maxCommute = 25;
+      state.reqWd = false;
+      state.reqParking = false;
+      state.reqKitchen = false;
+      state.reqShortlist = false;
+      state.showSkipped = false;
+      state.sort = 'score';
+
+      $('search-input').value = '';
+      $('type-select').value = 'all';
+      $('bath-select').value = '2';
+      $('min-rent-slider').value = '1500';
+      $('max-rent-slider').value = '2000';
+      $('commute-slider').value = '25';
+      $('req-wd').checked = false;
+      $('req-parking').checked = false;
+      $('req-kitchen').checked = false;
+      $('req-shortlist').checked = false;
+      $('show-skipped').checked = false;
+      $('sort-select').value = 'score';
+      render();
+    }
+
+    function handleListingAction(e) {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if (!id) return;
+
+      if (action === 'status-saved' || action === 'status-tour') {
+        const target = action === 'status-saved' ? 'saved' : 'tour';
+        const rec = ensureRec(id);
+        if (rec.status === target) {
+          rec.status = null;
+          rec.updatedAt = new Date().toISOString();
+          saveFeedbackStore();
+          showToast(target === 'saved' ? 'Removed from Saved' : 'Removed from Want to Tour');
+          render();
+        } else {
+          rec.status = target;
+          rec.updatedAt = new Date().toISOString();
+          saveFeedbackStore();
+          render();
+          openLikeModal(id);
+        }
+      } else if (action === 'status-skip') {
+        const rec = ensureRec(id);
+        if (rec.status === 'skipped') {
+          rec.status = null;
+          showToast('Restored listing to Explore');
+        } else {
+          rec.status = 'skipped';
+          showToast('Skipped & hidden from Explore (toggle Show Skipped to undo)');
+        }
+        rec.updatedAt = new Date().toISOString();
+        saveFeedbackStore();
+        render();
+      } else if (action === 'open-visit') {
+        openVisitModal(id);
+      } else if (action === 'edit-like') {
+        openLikeModal(id);
+      } else if (action === 'clear-status') {
+        const rec = ensureRec(id);
+        rec.status = null;
+        rec.updatedAt = new Date().toISOString();
+        saveFeedbackStore();
+        showToast('Updated status');
+        render();
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('.app-tab').forEach(btn => {
+      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; render(); });
+    });
+
+    $('city-chips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-chip]');
+      if (!btn) return;
+      state.chip = btn.dataset.chip;
+      render();
+    });
+    $('search-input').addEventListener('input', e => { state.search = e.target.value; render(); });
+    $('type-select').addEventListener('change', e => { state.type = e.target.value; render(); });
+    $('bath-select').addEventListener('change', e => { state.minBaths = parseFloat(e.target.value); render(); });
+    $('sort-select').addEventListener('change', e => { state.sort = e.target.value; render(); });
+    $('commute-slider').addEventListener('input', e => { state.maxCommute = parseInt(e.target.value, 10); render(); });
+    $('req-wd').addEventListener('change', e => { state.reqWd = e.target.checked; render(); });
+    $('req-parking').addEventListener('change', e => { state.reqParking = e.target.checked; render(); });
+    $('req-kitchen').addEventListener('change', e => { state.reqKitchen = e.target.checked; render(); });
+    $('req-shortlist').addEventListener('change', e => { state.reqShortlist = e.target.checked; render(); });
+    $('show-skipped').addEventListener('change', e => { state.showSkipped = e.target.checked; render(); });
+    $('adaptive-toggle').addEventListener('change', e => {
+      state.adaptive = e.target.checked;
+      try { localStorage.setItem(ADAPTIVE_KEY, String(state.adaptive)); } catch (err) {}
+      render();
+    });
+
+    $('min-rent-slider').addEventListener('input', e => {
+      const val = parseInt(e.target.value, 10);
+      if (val > state.maxRent) { state.maxRent = val; $('max-rent-slider').value = String(val); }
+      state.minRent = val;
+      render();
+    });
+    $('max-rent-slider').addEventListener('input', e => {
+      const val = parseInt(e.target.value, 10);
+      if (val < state.minRent) { state.minRent = val; $('min-rent-slider').value = String(val); }
+      state.maxRent = val;
+      render();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [mn, mx] = btn.dataset.preset.split('-').map(Number);
+        state.minRent = mn; state.maxRent = mx;
+        $('min-rent-slider').value = String(mn);
+        $('max-rent-slider').value = String(mx);
+        render();
+      });
+    });
+    document.querySelectorAll('.commute-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.maxCommute = parseInt(btn.dataset.commute, 10);
+        $('commute-slider').value = String(state.maxCommute);
+        render();
+      });
+    });
+
+    $('view-cards-btn').addEventListener('click', () => { state.view = 'cards'; render(); });
+    $('view-table-btn').addEventListener('click', () => { state.view = 'table'; render(); });
+    $('reset-btn').addEventListener('click', resetFilters);
+    $('empty-reset-btn').addEventListener('click', resetFilters);
+    $('export-csv-btn').addEventListener('click', exportCSV);
+    $('export-json-btn').addEventListener('click', exportJSON);
+    $('import-json-btn').addEventListener('click', () => $('import-json-input').click());
+    $('import-json-input').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (file) importJSONFile(file);
+      e.target.value = '';
+    });
+
+    $('deploy-open-btn').addEventListener('click', () => $('deploy-modal').classList.remove('hidden'));
+    $('footer-deploy-btn').addEventListener('click', () => $('deploy-modal').classList.remove('hidden'));
+    $('deploy-close-btn').addEventListener('click', () => $('deploy-modal').classList.add('hidden'));
+    $('deploy-modal').addEventListener('click', e => { if (e.target === $('deploy-modal')) $('deploy-modal').classList.add('hidden'); });
+
+    $('listings-container').addEventListener('click', handleListingAction);
+    $('listings-container').addEventListener('change', e => {
+      const cb = e.target.closest('[data-action="compare"]');
+      if (!cb) return;
+      const id = cb.dataset.id;
+      if (cb.checked) {
+        if (state.compare.length >= 3) { cb.checked = false; showToast('Select up to 3 listings to compare'); return; }
+        if (!state.compare.includes(id)) state.compare.push(id);
+      } else {
+        state.compare = state.compare.filter(x => x !== id);
+      }
+      render();
+    });
+
+    $('tab-choices-panel').addEventListener('click', e => {
+      const goto = e.target.closest('[data-goto-tab]');
+      if (goto) { state.activeTab = goto.dataset.gotoTab; render(); return; }
+      handleListingAction(e);
+    });
+
+    $('tab-learned-panel').addEventListener('click', e => {
+      if (e.target.closest('#copy-brief-btn')) {
+        const txt = $('ai-brief-textarea').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Search brief copied! Paste it into chat.')).catch(() => {
+            $('ai-brief-textarea').select();
+            showToast('Select & copy the brief below.');
+          });
+        } else {
+          $('ai-brief-textarea').select();
+          document.execCommand('copy');
+          showToast('Search brief copied! Paste it into chat.');
+        }
+      }
+    });
+
+    // Quick "Why I Liked Seeing This" modal events
+    $('like-tags-container').addEventListener('click', e => {
+      const pill = e.target.closest('[data-like-tag]');
+      if (!pill) return;
+      const tag = pill.dataset.likeTag;
+      if (state.likeDraftTags.has(tag)) state.likeDraftTags.delete(tag);
+      else state.likeDraftTags.add(tag);
+      pill.setAttribute('data-selected', String(state.likeDraftTags.has(tag)));
+    });
+    const closeLikeModal = () => { $('like-modal').classList.add('hidden'); state.likeModalId = null; };
+    $('like-close-btn').addEventListener('click', closeLikeModal);
+    $('like-skip-btn').addEventListener('click', closeLikeModal);
+    $('like-modal').addEventListener('click', e => { if (e.target === $('like-modal')) closeLikeModal(); });
+    $('like-save-btn').addEventListener('click', () => {
+      if (!state.likeModalId) return;
+      const rec = ensureRec(state.likeModalId);
+      rec.likeTags = Array.from(state.likeDraftTags);
+      rec.likeNote = $('like-note-input').value.trim();
+      rec.updatedAt = new Date().toISOString();
+      saveFeedbackStore();
+      closeLikeModal();
+      showToast('Saved feedback — scores updated!');
+      render();
+    });
+
+    // Post-Visit Tour Review modal events
+    document.querySelectorAll('.verdict-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.visitDraftVerdict = btn.dataset.verdict;
+        renderVisitControls();
+      });
+    });
+    $('visit-rating-stars').addEventListener('click', e => {
+      const star = e.target.closest('[data-star-val]');
+      if (!star) return;
+      state.visitDraftRating = parseInt(star.dataset.starVal, 10);
+      renderVisitControls();
+    });
+    $('visit-like-tags').addEventListener('click', e => {
+      const pill = e.target.closest('[data-vlike]');
+      if (!pill) return;
+      const tag = pill.dataset.vlike;
+      if (state.visitDraftLikes.has(tag)) state.visitDraftLikes.delete(tag);
+      else state.visitDraftLikes.add(tag);
+      pill.setAttribute('data-selected', String(state.visitDraftLikes.has(tag)));
+    });
+    $('visit-dislike-tags').addEventListener('click', e => {
+      const pill = e.target.closest('[data-vdislike]');
+      if (!pill) return;
+      const tag = pill.dataset.vdislike;
+      if (state.visitDraftDislikes.has(tag)) state.visitDraftDislikes.delete(tag);
+      else state.visitDraftDislikes.add(tag);
+      pill.setAttribute('data-selected', String(state.visitDraftDislikes.has(tag)));
+    });
+    const closeVisitModal = () => { $('visit-modal').classList.add('hidden'); state.visitModalId = null; };
+    $('visit-close-btn').addEventListener('click', closeVisitModal);
+    $('visit-cancel-btn').addEventListener('click', closeVisitModal);
+    $('visit-modal').addEventListener('click', e => { if (e.target === $('visit-modal')) closeVisitModal(); });
+    $('visit-save-btn').addEventListener('click', () => {
+      if (!state.visitModalId) return;
+      const rec = ensureRec(state.visitModalId);
+      rec.status = 'visited';
+      rec.visitDate = $('visit-date-input').value;
+      rec.verdict = state.visitDraftVerdict || 'Maybe';
+      rec.rating = state.visitDraftRating;
+      rec.likeTags = Array.from(state.visitDraftLikes);
+      rec.dislikeTags = Array.from(state.visitDraftDislikes);
+      rec.confirmedRent = $('visit-confirmed-rent').value.trim();
+      rec.confirmedFees = $('visit-confirmed-fees').value.trim();
+      rec.confirmedEnSuite = $('visit-confirmed-ensuite').value;
+      rec.confirmedWd = $('visit-confirmed-wd').value;
+      rec.confirmedParking = $('visit-confirmed-parking').value;
+      rec.confirmedKitchen = $('visit-confirmed-kitchen').value;
+      rec.tourNotes = $('visit-notes-input').value.trim();
+      rec.updatedAt = new Date().toISOString();
+      saveFeedbackStore();
+      closeVisitModal();
+      showToast('Tour review saved — badges & adaptive scores updated!');
+      render();
+    });
+
+    $('compare-chips').addEventListener('click', e => {
+      const rm = e.target.closest('[data-action="remove-compare"]');
+      if (rm) { state.compare = state.compare.filter(x => x !== rm.dataset.id); render(); }
+    });
+    $('compare-clear-btn').addEventListener('click', () => { state.compare = []; render(); });
+    $('compare-open-btn').addEventListener('click', openCompareModal);
+    $('compare-close-btn').addEventListener('click', () => $('compare-modal').classList.add('hidden'));
+    $('compare-modal').addEventListener('click', e => { if (e.target === $('compare-modal')) $('compare-modal').classList.add('hidden'); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        $('compare-modal').classList.add('hidden');
+        $('deploy-modal').classList.add('hidden');
+        closeLikeModal();
+        closeVisitModal();
+        closeAddListingModal();
+      }
+    });
+
+    let baseFetchedListings = FALLBACK_LISTINGS;
+
+    // Manual Add Listing modal handlers
+    const closeAddListingModal = () => $('add-listing-modal').classList.add('hidden');
+    $('add-listing-open-btn').addEventListener('click', () => $('add-listing-modal').classList.remove('hidden'));
+    $('add-listing-close-btn').addEventListener('click', closeAddListingModal);
+    $('add-listing-cancel-btn').addEventListener('click', closeAddListingModal);
+    $('add-listing-modal').addEventListener('click', e => { if (e.target === $('add-listing-modal')) closeAddListingModal(); });
+
+    $('add-listing-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('al-name').value.trim();
+      const city = $('al-city').value.trim() || 'Southfield';
+      const address = $('al-address').value.trim() || `${name}, ${city}, MI`;
+      const url = $('al-url').value.trim();
+      const rent = parseInt($('al-rent').value, 10) || 1750;
+      const driveMin = parseInt($('al-drive').value, 10) || 18;
+      const today = new Date().toISOString().slice(0, 10);
+      const id = 'local-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) + '-' + Date.now().toString(36);
+      const newItem = {
+        id,
+        name,
+        address,
+        city: city.replace(' Border', ''),
+        area: CITY_CHIPS.includes(city) ? city : city,
+        type: $('al-type').value,
+        rent,
+        rentNote: 'Manually added to local tracker',
+        beds: 2,
+        baths: parseFloat($('al-baths').value) || 2,
+        sqft: parseInt($('al-sqft').value, 10) || 1100,
+        driveMin,
+        driveRange: `${driveMin}–${driveMin + 8} min`,
+        driveDist: 'Verify',
+        driveRoute: 'Manual est.',
+        driveUrl: mapsDirUrl(address),
+        source: 'Manual Entry',
+        url,
+        wd: $('al-wd').value,
+        wdDetail: 'Verify details on tour',
+        parking: $('al-parking').value,
+        parkingDetail: 'Verify parking & fee on tour',
+        kitchen: $('al-kitchen').value,
+        kitchenDetail: 'Verify AC & kitchen finishes on tour',
+        bathNote: 'Verify on tour: confirm en-suite/attached bathroom layout.',
+        availability: `Added ${today}`,
+        highlights: $('al-notes').value.trim() || 'Added manually by you',
+        isNew: true,
+        isCustom: true,
+        addedDate: today
+      };
+      const custom = loadCustomListings();
+      custom.unshift(newItem);
+      saveCustomListings(custom);
+      LISTINGS = mergeListings(baseFetchedListings);
+      $('add-listing-form').reset();
+      closeAddListingModal();
+      showToast(`Added "${name}" to your local tracker!`);
+      render();
+    });
+
+    async function bootApp() {
+      try {
+        const resp = await fetch('./listings.json', { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        if (!data || !Array.isArray(data.listings)) throw new Error('Invalid listings.json schema');
+        LAST_UPDATED = data.lastUpdated || FALLBACK_LAST_UPDATED;
+        baseFetchedListings = data.listings;
+      } catch (err) {
+        LAST_UPDATED = FALLBACK_LAST_UPDATED;
+        baseFetchedListings = FALLBACK_LISTINGS;
+        $('local-fallback-banner').classList.remove('hidden');
+      }
+      LISTINGS = mergeListings(baseFetchedListings);
+      $('last-updated-text').textContent = LAST_UPDATED;
+      $('header-subtitle-count').innerHTML = `${LISTINGS.length} listings tracked within ~20 min off-peak. Unconfirmed items marked <span class="font-semibold text-amber-700">Verify</span>.`;
+      $('adaptive-toggle').checked = state.adaptive;
+      render();
+    }
+
+    // Update subtitle count dynamically whenever render runs
+    const _origRender = render;
+    render = function () {
+      _origRender();
+      const sub = $('header-subtitle-count');
+      if (sub) {
+        sub.innerHTML = `${LISTINGS.length} listings tracked within ~20 min off-peak. Unconfirmed items marked <span class="font-semibold text-amber-700">Verify</span>.`;
+      }
+    };
+
+    bootApp();
+  </script>
+</body>
+</html>
